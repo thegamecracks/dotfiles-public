@@ -1,0 +1,20 @@
+# Herdr's own bookkeeping: rewritten while the app runs, never hand-edited.
+data/
+view.json
+window.json
+windows.json
+shared.json
+seen.json
+installed.json
+telemetry/
+update-notes.json
+update-notes-cache.md
+update-notes-media/
+
+# Click state (sizes, shown/hidden, theme picks): written by the app.
+layouts/.state/
+
+# Written by Herdr for each mod and the app root on every start.
+jsconfig.json
+gpui-kit.d.ts
+herdr.d.ts
