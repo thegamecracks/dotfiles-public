@@ -1,0 +1,2 @@
+[fmt]
+ignorePatterns = [".pi/*.json", "agent/*.json"]

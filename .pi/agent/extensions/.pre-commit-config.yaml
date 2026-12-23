@@ -1,0 +1,27 @@
+# Use prek as a drop-in replacement for pre-commit: https://prek.j178.dev
+repos:
+  - repo: local
+    hooks:
+      - id: bun-check
+        name: bun check
+        entry: bun check
+        language: system
+        pass_filenames: false
+
+      - id: bun-fmt
+        name: bun fmt
+        entry: bun fmt --staged
+        language: system
+        pass_filenames: false
+
+      - id: bun-lint
+        name: bun lint
+        entry: bun lint
+        language: system
+        pass_filenames: false
+
+      - id: bun-test
+        name: bun test
+        entry: bun test
+        language: system
+        pass_filenames: false

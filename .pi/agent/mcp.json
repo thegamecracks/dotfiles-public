@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "computer-use-linux": {
+      "command": "computer-use-linux",
+      "args": [
+        "mcp"
+      ],
+      "exposure": "hidden"
+    },
+    "openrouter": {
+      "url": "https://mcp.openrouter.ai/mcp",
+      "exposure": "hidden"
+    },
+    "exa": {
+      "url": "https://mcp.exa.ai/mcp"
+    }
+  }
+}

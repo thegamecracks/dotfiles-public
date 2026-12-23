@@ -1,0 +1,15 @@
+{
+  "compilerOptions": {
+    "strict": true,
+    "noEmit": true,
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "target": "es2022",
+    "skipLibCheck": true,
+    "paths": {
+      "*": ["/home/thegamecracks/.bun/install/global/node_modules/*"]
+    }
+  },
+  "include": ["**/*.ts"]
+}

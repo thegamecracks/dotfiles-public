@@ -1,0 +1,10 @@
+# Use prek as a drop-in replacement for pre-commit: https://prek.j178.dev
+repos:
+  - repo: local
+    hooks:
+      - id: bun-fmt
+        name: bun fmt
+        entry: bun fmt --staged --ignore-pattern 'agent/extensions/**'
+        language: system
+        exclude: ^agent/extensions/
+        pass_filenames: false

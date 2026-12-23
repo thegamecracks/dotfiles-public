@@ -1,0 +1,8 @@
+{
+  "$schema": "https://pi.dev/schemas/keybindings.schema.json",
+  "app.suspend": [],
+  "tui.altScreen.search": ["ctrl+f", "ctrl+shift+f"],
+  "tui.editor.undo": ["ctrl+z"],
+  "tui.input.newLine": ["enter", "shift+enter"],
+  "tui.input.submit": ["ctrl+enter"]
+}

@@ -1,0 +1,71 @@
+{
+  "enabled": true,
+  "shell": {
+    "readAccess": "policy"
+  },
+  "network": {
+    "allowNetwork": false,
+    "allowLocalBinding": false,
+    "allowAllUnixSockets": true,
+    "allowUnixSockets": [
+      "/run/user/1000/gnupg/S.gpg-agent"
+    ],
+    "allowedDomains": [
+      "github.com",
+      "*.github.com",
+      "azuresearch-usnc.nuget.org",
+      "centralus-2.in.applicationinsights.azure.com",
+      "169.254.169.254",
+      "pypi.org",
+      "files.pythonhosted.org",
+      "ghcr.io",
+      "repo.maven.apache.org"
+    ],
+    "deniedDomains": []
+  },
+  "filesystem": {
+    "denyRead": [
+      "/home",
+      "**/.env",
+      "**/.env.*",
+      "**/*.pem",
+      "**/*.key"
+    ],
+    "denyReadAlways": [
+      "/mnt"
+    ],
+    "allowRead": [
+      "~/.aspire",
+      "~/.aspnet",
+      "~/.cache/uv",
+      "~/.docker/buildx",
+      "~/.dotnet",
+      "~/.gnupg",
+      "~/.jdks",
+      "~/.local/bin",
+      "~/.local/share/uv",
+      "~/.m2",
+      "~/.nvm/versions/node/*/lib/node_modules/@earendil-works/pi-coding-agent",
+      "~/.pi/agent/install",
+      "~/.pi/agent/npm",
+      "~/.pi/agent/prompts",
+      "~/.pi/agent/skills"
+    ],
+    "allowWrite": [
+      "/dev/tty",
+      "/tmp",
+      "/usr/lib/jvm/*/lib/ct.sym",
+      "~/.cache/uv",
+      "~/.docker/buildx",
+      "~/.local/share/uv/tools",
+      "~/.m2",
+      "~/.gnupg/pubring.kbx*",
+      "~/.gnupg/.#*"
+    ],
+    "denyWrite": [],
+    "denyWriteAlways": [
+      ".pi/sandbox.json",
+      "~/.pi/agent/sandbox.json"
+    ]
+  }
+}

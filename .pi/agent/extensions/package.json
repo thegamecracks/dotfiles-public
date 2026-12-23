@@ -1,0 +1,7 @@
+{
+  "name": "pi-extensions",
+  "private": true,
+  "scripts": {
+    "test:e2e": "bun test ./pi-assisted-by/commit.e2e.ts"
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "$schema": "https://pi.dev/schemas/models.schema.json",
+  "providers": {
+    "cloudflare-ai-gateway": {
+      "models": [
+        {
+          "id": "workers-ai/@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+          "name": "DeepSeek V4.1 Flash 1214",
+          "reasoning": true,
+          "input": ["text", "image"],
+          "contextWindow": 1048576,
+          "maxTokens": 1048576,
+          "cost": {
+            "input": 0.3,
+            "output": 1.2,
+            "cacheRead": 0.006,
+            "cacheWrite": 0
+          },
+          "thinkingLevelMap": {
+            "minimal": null,
+            "low": "low",
+            "medium": null,
+            "high": "high",
+            "max": "max"
+          },
+          "compat": {
+            "supportsStore": false,
+            "supportsReasoningEffort": true,
+            "maxTokensField": "max_completion_tokens",
+            "supportsLongCacheRetention": false,
+            "sendSessionAffinityHeaders": true,
+            "requiresReasoningContentOnAssistantMessages": true,
+            "thinkingFormat": "deepseek"
+          },
+          "inputLimits": {
+            "images": {
+              "resize": {
+                "maxWidth": 2000,
+                "maxHeight": 2000,
+                "maxBytes": 4718592,
+                "jpegQuality": 80
+              }
+            }
+          }
+        }
+      ],
+      "modelOverrides": {
+        "workers-ai/@cf/deepseek-ai/deepseek-v4.1-flash-1017": {
+          "headers": {
+            "cf-aig-allowed-providers": "primalabs"
+          }
+        },
+        "workers-ai/@cf/deepseek-ai/deepseek-v4.1-flash-1214": {
+          "headers": {
+            "cf-aig-allowed-providers": "subconscious"
+          }
+        }
+      }
+    },
+    "openrouter": {
+      "compat": {
+        "openRouterRouting": {
+          "data_collection": "deny",
+          "zdr": true
+        }
+      },
+      "modelOverrides": {
+        "~deepseek/deepseek-flash-latest": {
+          "compat": {
+            "openRouterRouting": {
+              "ignore": ["particle-ai"],
+              "max_price": {
+                "prompt": 1,
+                "completion": 2.4
+              },
+              "preferred_min_throughput": {
+                "p75": 90
+              },
+              "preferred_max_latency": {
+                "p75": 1.5
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

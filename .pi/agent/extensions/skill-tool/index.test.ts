@@ -1,0 +1,143 @@
+import assert from "node:assert/strict";
+import { describe, test } from "node:test";
+import type { Skill } from "@earendil-works/pi-coding-agent";
+import {
+  findSkill,
+  formatSkill,
+  formatUnknownSkillError,
+  loadSkill,
+  suggestSkillNames,
+  visibleSkills,
+} from ".";
+
+function makeSkill(overrides: Partial<Skill> & Pick<Skill, "name">): Skill {
+  return {
+    description: `${overrides.name} skill`,
+    filePath: `/skills/${overrides.name}/SKILL.md`,
+    baseDir: `/skills/${overrides.name}`,
+    sourceInfo: {
+      path: `/skills/${overrides.name}/SKILL.md`,
+      source: "user",
+      scope: "user",
+      origin: "top-level",
+    },
+    disableModelInvocation: false,
+    ...overrides,
+  };
+}
+
+const skills = [
+  makeSkill({ name: "grilling" }),
+  makeSkill({ name: "commit" }),
+  makeSkill({ name: "hidden", disableModelInvocation: true }),
+];
+
+describe("visibleSkills", () => {
+  test("excludes disable-model-invocation skills", () => {
+    assert.deepEqual(
+      visibleSkills(skills).map((skill) => skill.name),
+      ["grilling", "commit"],
+    );
+  });
+});
+
+describe("findSkill", () => {
+  test("matches exact names only", () => {
+    assert.equal(findSkill(skills, "grilling")?.name, "grilling");
+    assert.equal(findSkill(skills, "Grilling"), undefined);
+    assert.equal(findSkill(skills, "grill"), undefined);
+    assert.equal(findSkill(skills, "skills/grilling/SKILL.md"), undefined);
+  });
+
+  test("cannot resolve hidden skills", () => {
+    assert.equal(findSkill(skills, "hidden"), undefined);
+  });
+});
+
+describe("formatSkill", () => {
+  test("strips frontmatter and includes the base directory", () => {
+    const raw = `---\nname: grilling\ndescription: Grill the plan\n---\n\n# Grilling\n\nAsk hard questions.\n`;
+    assert.equal(
+      formatSkill(makeSkill({ name: "grilling" }), raw),
+      "Skill: grilling\nBase directory: /skills/grilling\n\n# Grilling\n\nAsk hard questions.",
+    );
+  });
+
+  test("keeps a body without frontmatter", () => {
+    const skill = makeSkill({ name: "grilling" });
+    assert.equal(
+      formatSkill(skill, "# Grilling\n"),
+      "Skill: grilling\nBase directory: /skills/grilling\n\n# Grilling",
+    );
+  });
+});
+
+describe("suggestSkillNames", () => {
+  test("suggests close and prefix matches", () => {
+    assert.deepEqual(suggestSkillNames(skills, "gril"), ["grilling"]);
+    assert.deepEqual(suggestSkillNames(skills, "Grilling"), ["grilling"]);
+    assert.deepEqual(suggestSkillNames(skills, "comit"), ["commit"]);
+  });
+
+  test("does not suggest unrelated or hidden skills", () => {
+    assert.deepEqual(suggestSkillNames(skills, "hiddn"), []);
+    assert.deepEqual(suggestSkillNames(skills, "zzzzzz"), []);
+  });
+});
+
+describe("formatUnknownSkillError", () => {
+  test("lists available skills and suggestions", () => {
+    assert.equal(
+      formatUnknownSkillError(skills, "gril"),
+      'Unknown skill "gril".\nAvailable skills: commit, grilling\nDid you mean: grilling?',
+    );
+  });
+
+  test("handles an empty skill set", () => {
+    assert.equal(
+      formatUnknownSkillError([], "grilling"),
+      'Unknown skill "grilling".\nNo skills are currently loaded.',
+    );
+  });
+});
+
+describe("loadSkill", () => {
+  test("reads the resolved skill file fresh", async () => {
+    const result = await loadSkill(skills, "grilling", async (path) => {
+      assert.equal(path, "/skills/grilling/SKILL.md");
+      return "---\nname: grilling\n---\n\nBody\n";
+    });
+    assert.equal(result.ok, true);
+    if (result.ok) {
+      assert.equal(
+        result.text,
+        "Skill: grilling\nBase directory: /skills/grilling\n\nBody",
+      );
+    }
+  });
+
+  test("returns the unknown-skill error without reading", async () => {
+    const result = await loadSkill(skills, "missing", async () => {
+      throw new Error("should not read");
+    });
+    assert.equal(result.ok, false);
+    if (!result.ok) {
+      assert.match(result.text, /^Unknown skill "missing"\./);
+      assert.equal(result.skill, undefined);
+    }
+  });
+
+  test("reports read failures with the skill path", async () => {
+    const result = await loadSkill(skills, "grilling", async () => {
+      throw new Error("ENOENT");
+    });
+    assert.equal(result.ok, false);
+    if (!result.ok) {
+      assert.equal(
+        result.text,
+        'Failed to read skill "grilling" at /skills/grilling/SKILL.md: ENOENT',
+      );
+      assert.equal(result.skill?.name, "grilling");
+    }
+  });
+});

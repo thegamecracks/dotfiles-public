@@ -1,0 +1,15 @@
+/agent/bin/
+/agent/git/
+/agent/inspect/
+/agent/npm/
+/agent/pi-hermes-memory/
+/agent/pi-web-access/last-seen-version.json
+/agent/sessions/
+/agent/web-search-cache/
+/agent/auth.json
+/agent/cached-compaction.jsonl
+/agent/http-headers.jsonl
+/agent/mcp-auth.json
+/agent/models-store.json
+/agent/trust.json
+/pi-acp/
