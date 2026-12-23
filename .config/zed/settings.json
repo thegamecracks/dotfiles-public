@@ -1,0 +1,165 @@
+// Zed settings
+//
+// For information on how to configure Zed, see the Zed
+// documentation: https://zed.dev/docs/configuring-zed
+//
+// To see all of Zed's default settings without changing your
+// custom settings, run `zed: open default settings` from the
+// command palette (cmd-shift-p / ctrl-shift-p)
+{
+  "remove_trailing_whitespace_on_save": true,
+  "markdown_preview": {
+    "limit_content_width": false
+  },
+  "git": {
+    "auto_fetch": {
+      "interval_secs": 600,
+      "enabled": true,
+    },
+  },
+  "diff_view_style": "unified",
+  "text_rendering_mode": "platform_default",
+  "window_title_format": "${projectName}${separator}${fileName}",
+  "auto_indent_on_paste": false,
+  "format_on_save": "off",
+  "disable_ai": true,
+  "buffer_font_family": "Cascadia Code",
+  "debugger": {
+    "dock": "left",
+  },
+  "edit_predictions": {
+    "allow_data_collection": "no",
+  },
+  "terminal": {},
+  "git_panel": {
+    "group_by": "staging",
+    "dock": "left",
+  },
+  "project_panel": {
+    "hide_hidden": false,
+    "sticky_scroll": true,
+    "scrollbar": {},
+    "bold_folder_labels": false,
+    "indent_size": 20.0,
+    "entry_spacing": "standard",
+    "hide_gitignore": false,
+    "hide_root": true,
+    "folder_indicator": "icon",
+    "dock": "left",
+  },
+  "agent": {
+    "threads_sidebar": {
+      "position": "right",
+    },
+    "favorite_models": [],
+    "model_parameters": [],
+  },
+  "agent_servers": {
+    "pi-acp": {
+      "type": "registry",
+    },
+  },
+  "telemetry": {
+    "diagnostics": true,
+    "metrics": false,
+  },
+  "sticky_scroll": {
+    "enabled": true,
+  },
+  "minimap": {
+    "show": "never",
+  },
+  "file_scan_exclusions": ["**/.trunk/*out", "..."],
+  "file_types": {
+    "ignore": [".git-blame-ignore-revs"],
+  },
+  "ensure_final_newline_on_save": true,
+  "wrap_guides": [80],
+  "icon_theme": "Zed (Default)",
+  "base_keymap": "VSCode",
+  "ui_font_size": 16,
+  "buffer_font_size": 15.0,
+  "theme": {
+    "mode": "dark",
+    "light": "One Light",
+    "dark": "Catppuccin Macchiato",
+  },
+  "lsp": {
+    "biome": {
+      "settings": {
+        "require_config_file": true,
+      }
+    }
+  },
+  "language_servers": [
+    "!eslint",
+    "!oxfmt",
+    "!vtsls",
+  ],
+  "languages": {
+    "JavaScript": {
+      "code_actions_on_format": {
+        "source.fixAll.biome": true,
+        "source.organizeImports.biome": true,
+      },
+      "formatter": {
+        "language_server": {
+          "name": "biome",
+        },
+      },
+      "language_servers": [
+        "biome",
+        "oxlint",
+      ],
+    },
+    "Python": {
+      "code_actions_on_format": {
+        "source.fixAll.ruff": true,
+        "source.organizeImports.ruff": true,
+      },
+      "format_on_save": "on",
+      "formatter": {
+        "language_server": {
+          "name": "ruff",
+        },
+      },
+      "language_servers": [
+        // "basedpyright",
+        "ruff",
+        "ty",
+      ],
+    },
+    "TSX": {
+      "code_actions_on_format": {
+        "source.fixAll.biome": true,
+        "source.organizeImports.biome": true,
+      },
+      "formatter": {
+        "language_server": {
+          "name": "biome",
+        },
+      },
+      "language_servers": [
+        "typescript-ls",
+        "biome",
+        "oxlint",
+      ],
+    },
+    "TypeScript": {
+      "code_actions_on_format": {
+        "source.fixAll.biome": true,
+        "source.organizeImports.biome": true,
+      },
+      "formatter": {
+        "language_server": {
+          "name": "biome",
+        },
+      },
+      "language_servers": [
+        "typescript-ls",
+        "biome",
+        "oxlint",
+      ],
+    },
+  },
+}
