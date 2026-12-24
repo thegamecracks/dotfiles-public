@@ -41,16 +41,6 @@
       "sourceUrl": "https://github.com/mattpocock/skills.git",
       "updatedAt": "2026-11-10T12:56:22.780Z"
     },
-    "commit": {
-      "commit": "984fc3eae5eaf9c8cf0c58593136bb5ee9efa880",
-      "installedAt": "2026-11-29T18:18:38.179Z",
-      "skillFolderHash": "c98a42e41b1723b425e00d52fbd229bc8fa686f1",
-      "skillPath": ".claude/skills/commit/SKILL.md",
-      "source": "chrille0313/agentic-monorepo-template",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/chrille0313/agentic-monorepo-template.git",
-      "updatedAt": "2026-11-29T18:18:38.179Z"
-    },
     "diagnosing-bugs": {
       "installedAt": "2026-11-07T19:20:24.647Z",
       "pluginName": "mattpocock-skills",
