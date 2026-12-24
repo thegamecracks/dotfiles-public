@@ -8,6 +8,7 @@ import os
 import re
 import shlex
 import sys
+from dataclasses import dataclass
 from pathlib import Path
 
 DEFAULT_IGNORE_PATTERNS = [
@@ -195,17 +196,24 @@ def foldable_tree(
     return True
 
 
+@dataclass(frozen=True, kw_only=True)
+class WalkContext:
+    """Shared state for walking a stow package and its target."""
+
+    package_dir: Path
+    target_dir: Path
+    path_re: re.Pattern[str] | None
+    segment_re: re.Pattern[str] | None
+
+
 def walk_package(
-    package_dir: Path,
-    target_dir: Path,
-    path_re: re.Pattern[str] | None,
-    segment_re: re.Pattern[str] | None,
+    context: WalkContext,
     parent_rel: Path = Path(),
     parent_status: str | None = None,
 ) -> list[tuple[Path, str]]:
     """Recursively collect non-ignored package directories and their statuses."""
     results: list[tuple[Path, str]] = []
-    parent = package_dir / parent_rel
+    parent = context.package_dir / parent_rel
     try:
         entries = sorted(parent.iterdir(), key=lambda p: p.name)
     except OSError as exc:
@@ -216,11 +224,11 @@ def walk_package(
         if entry.is_symlink() or not entry.is_dir():
             continue
         rel = parent_rel / entry.name
-        if is_ignored(rel, path_re, segment_re):
+        if is_ignored(rel, context.path_re, context.segment_re):
             continue
-        status = classify_target(package_dir, target_dir, rel, parent_status)
+        status = classify_target(context.package_dir, context.target_dir, rel, parent_status)
         results.append((rel, status))
-        results.extend(walk_package(package_dir, target_dir, path_re, segment_re, rel, status))
+        results.extend(walk_package(context, rel, status))
     return results
 
 
@@ -255,7 +263,13 @@ def main() -> int:
     target_dir = (args.target or script_dir.parent).resolve()
 
     path_re, segment_re = read_ignore_regexps(package_dir)
-    results = walk_package(package_dir, target_dir, path_re, segment_re)
+    context = WalkContext(
+        package_dir=package_dir,
+        target_dir=target_dir,
+        path_re=path_re,
+        segment_re=segment_re,
+    )
+    results = walk_package(context)
 
     statuses = ("folded", "foldable", "unfolded", "missing", "conflict")
     grouped: dict[str, list[Path]] = {status: [] for status in statuses}
