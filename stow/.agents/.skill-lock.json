@@ -31,16 +31,6 @@
       "sourceUrl": "https://github.com/vercel-labs/agent-browser.git",
       "updatedAt": "2026-12-21T18:10:00.625Z"
     },
-    "charmed-vhs": {
-      "commit": "fb054b67470c585ed8724e3f49376cc6b6f1b783",
-      "installedAt": "2026-12-24T05:10:57.360Z",
-      "skillFolderHash": "0275d3c25104fcd9b38138fc0496dfa357e0aefe",
-      "skillPath": "skills/charmed-vhs/SKILL.md",
-      "source": "tpscloud/charmedimsure",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/tpscloud/charmedimsure.git",
-      "updatedAt": "2026-12-24T05:10:57.360Z"
-    },
     "codebase-design": {
       "installedAt": "2026-11-10T12:56:22.780Z",
       "pluginName": "mattpocock-skills",
