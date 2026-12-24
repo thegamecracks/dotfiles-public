@@ -1,8 +1,9 @@
 # vhs tape settings and actions
 
-Every `Set` option and action command in a vhs 0.12.1 tape, with the rules
+Every `Set` option and action command in a vhs 2.0.1 tape, with the rules
 for where settings may appear. Read this when a tape needs a setting or key
-that the example in [SKILL.md](../SKILL.md) does not show.
+that the example in [SKILL.md](../SKILL.md) does not show. `vhs manual`
+prints the full command reference.
 
 ## Settings
 
@@ -21,6 +22,7 @@ that the example in [SKILL.md](../SKILL.md) does not show.
 | `Set TypingSpeed 50ms` | delay between typed characters | override per line with `Type@10ms` |
 | `Set Framerate 50`, `Set PlaybackSpeed 1.0` | recording rate and playback | |
 | `Set LoopOffset 50%` | GIF loop start frame | |
+| `Set CursorBlink false` | turn off cursor blinking | enabled by default |
 | `Set WaitTimeout 15s`, `Set WaitPattern /\$/` | defaults for `Wait` | |
 
 `vhs themes` lists the theme names.
@@ -51,10 +53,12 @@ warning, except `Set TypingSpeed`, which works anywhere. `Set Shell` and
 | `Up`, `Down`, `Left`, `Right`, `PageUp`, `PageDown` | arrows and paging, same modifiers |
 | `Ctrl+C`, `Ctrl+Alt+Shift+X`, `Alt+key` | chords |
 | `Sleep 500ms`, `Sleep 2s` | pause |
-| `Wait /regex/`, `Wait+Screen /regex/`, `Wait@10s /regex/` | block until the line (or whole screen) matches, with timeout |
+| `Wait /regex/`, `Wait+Screen /regex/`, `Wait+Line /regex/`, `Wait@10s /regex/` | block until the line (or whole screen) matches, with timeout; default scope is Line |
 | `Hide`, `Show` | stop and resume capturing frames; setup goes between |
 | `Screenshot shot.png` | save a still |
 | `Output out.txt` (or `.ascii`) | append the terminal text after each recorded command, for golden-file tests |
+| `Output frames/` | write a directory of PNG frames |
+| `Env KEY "value"` | set an environment variable |
 | `Copy "text"`, `Paste` | clipboard |
 | `Source other.tape` | include another tape |
 | `ScrollUp 3`, `ScrollDown 3` | scroll the terminal buffer |

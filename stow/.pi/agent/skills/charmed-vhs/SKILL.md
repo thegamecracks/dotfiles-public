@@ -10,10 +10,10 @@ Record terminal demos as GIF, MP4, or WebM from a `.tape` script with vhs,
 and check terminal output in tests with golden files, without uploading
 anything by accident.
 
-The documented baseline is [vhs 0.12.1](https://github.com/charmbracelet/vhs/tree/v0.12.1);
+The documented baseline is [vhs 2.0.1](https://github.com/charmbracelet/vhs/tree/v2.0.1);
 check `vhs --version` and validate with the version you will use to render.
-VHS needs `ttyd` and `ffmpeg` on its process PATH; package-manager
-installations may provide them through a wrapper.
+VHS needs `ffmpeg` on its process PATH. VHS 2 renders the terminal itself
+and no longer needs `ttyd` or a headless browser.
 
 ## Workflow
 
@@ -36,14 +36,18 @@ vhs validate ./*.tape          # parse without rendering
 vhs record > demo.tape         # capture your own session as a tape (-s shell)
 vhs themes                     # list available theme names
 vhs publish demo.gif           # upload to vhs.charm.sh and print a URL
-vhs -o out.gif demo.tape       # replace the GIF path; other Output lines still render
+vhs -o out.gif demo.tape       # replace all video outputs with out.gif
+vhs manual                     # print the command reference man page
 ```
 
 The render command appends `.tape` to a file argument that lacks it, so a tape
 saved without that extension does not open. `validate` reads its arguments as
-given. `-q` silences progress. `vhs serve` runs the SSH server used by
-`ssh vhs.charm.sh`. `vhs publish` uploads the file to a public host. A plain
-render also uploads the GIF when `VHS_PUBLISH=true` is set in the environment
+given. `-o` repeats for multiple outputs, accepts only `.gif`, `.webm`, and
+`.mp4`, and replaces every video output in the tape; other formats the tape
+listed are dropped unless you pass them again. `-q` silences progress.
+`vhs serve` runs the SSH server used by `ssh vhs.charm.sh`. `vhs publish`
+uploads the file to a public host. A plain render also uploads the GIF when
+`VHS_PUBLISH=true` is set in the environment
 or `-p`/`--publish` is passed. Check for that variable before rendering
 (`env -u VHS_PUBLISH vhs demo.tape` clears it), and publish only when the
 user asks for a shareable URL.
@@ -164,6 +168,12 @@ screenshot fixtures.
 
 ## Older versions
 
+- 2.0.0 replaced the `ttyd` + headless Chrome renderer with CVT and dropped
+  the `ttyd`/Chrome prerequisites. Earlier versions need both on PATH, and
+  `vhs-action@v2` targets them.
+- 2.0.0 changed `-o` to replace all video outputs in the tape. Earlier
+  versions only replaced the GIF path while other `Output` lines still
+  rendered.
 - 0.12.0 added the `.tape` suffix on render arguments; earlier versions opened
   a tape saved without that extension.
 - 0.12.0 added `Set Columns` and `Set Rows`.
