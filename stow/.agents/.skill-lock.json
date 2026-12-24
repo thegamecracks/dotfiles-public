@@ -31,6 +31,16 @@
       "sourceUrl": "https://github.com/vercel-labs/agent-browser.git",
       "updatedAt": "2026-12-21T18:10:00.625Z"
     },
+    "charmed-vhs": {
+      "commit": "fb054b67470c585ed8724e3f49376cc6b6f1b783",
+      "installedAt": "2026-12-24T05:10:57.360Z",
+      "skillFolderHash": "0275d3c25104fcd9b38138fc0496dfa357e0aefe",
+      "skillPath": "skills/charmed-vhs/SKILL.md",
+      "source": "tpscloud/charmedimsure",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/tpscloud/charmedimsure.git",
+      "updatedAt": "2026-12-24T05:10:57.360Z"
+    },
     "codebase-design": {
       "installedAt": "2026-11-10T12:56:22.780Z",
       "pluginName": "mattpocock-skills",
@@ -61,6 +71,16 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/mattpocock/skills.git",
       "updatedAt": "2026-12-06T17:45:16.780Z"
+    },
+    "gh": {
+      "commit": "0c8853fe5d5b5ec65e967daaf026b1f8ea130771",
+      "installedAt": "2026-12-24T05:15:02.865Z",
+      "skillFolderHash": "08529e3397aae44c4dcfe65b3afe67b751b6988a",
+      "skillPath": "skills/gh/SKILL.md",
+      "source": "cli/cli",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/cli/cli.git",
+      "updatedAt": "2026-12-24T05:15:02.865Z"
     },
     "grill-me": {
       "installedAt": "2026-11-07T19:20:24.647Z",
