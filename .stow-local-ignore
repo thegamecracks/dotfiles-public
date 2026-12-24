@@ -1,4 +1,7 @@
-\.stowrc
+\.ruff_cache
+
+^/\.stowrc
+^/stow-status.py$
 
 # Defaults
 RCS
