@@ -10,7 +10,7 @@ description: >
 
 # thegamecracks writing style
 
-Distilled from handwritten READMEs, CONTRIBUTING guides, and developer docs in discord.py-i18n-demo, minibotcatcher, ministatus, theticketbot, tgm, WHFramework, and 420th-Stats-Tracker.
+Distilled from handwritten READMEs, CONTRIBUTING guides, and developer docs in discord.py-i18n-demo, minibotcatcher, ministatus, theticketbot, tgm, WHFramework, 420th-Stats-Tracker, and python-template.
 
 ## With `humanizer`
 
@@ -45,13 +45,14 @@ Pick the register from the document type; keep the same underlying voice.
 - Use Canadian English: `-our` spellings (`colour`, `behaviour`) and `-ize` endings (`organize`, `localize`). Leave proper names, package names, and established API spellings alone.
 - Use the Oxford comma: "compositions, units, and vehicles".
 - Write `e.g.` and `i.e.` lowercase without a following comma.
-- Headings: Sentence case everywhere (`Installation`, `Environment variables`, `Customization`).
-- Lists: use `-` for unordered lists and `1.` for ordered steps or ranked sets. List definitions either as `- \`NAME\`: description` or as an indented paragraph under the bullet; keep one form consistent within a list.
-- Links: prefer reference-style links placed at the bottom of the section or document, with definitions on separate lines. Inline links are fine for one-off external references.
+- Headings: Sentence case everywhere (`Installation`, `Environment variables`, `Customization`). FAQ-style headings may be first-person questions (`How do I bump my dependencies?`).
+- Lists: use `-` for unordered lists and `1.` for ordered steps or ranked sets. List definitions either as `- \`NAME\`: description` or as an indented paragraph under the bullet; keep one form consistent within a list. You can point back to a numbered item inline as `(1)` or `(3)`.
+- Links: prefer inline links (`[uv](https://docs.astral.sh/uv/)`) for tools and docs, and relative inline links for repo files (`[release.yml](.github/workflows/release.yml)`, `[MIT](LICENSE)`). For a standalone reference URL, put an autolink on its own line (`<https://docs.astral.sh/uv/reference/settings/#exclude-newer>`). Reference-style link definitions are not used.
 - Callouts: use GitHub alerts (`> [!NOTE]`, `> [!WARNING]`, `> [!CAUTION]`) for caveats, prerequisites, and destructive actions, not decoration.
-- Emphasis: bold only critical words or short constraints (`**MUST**`, `**NOT**`, `**relative**`, `**EXCEPT**`). No bold labels on ordinary list items.
-- Code: fence blocks with a language tag where possible. In terminal transcripts or examples with output, show the `$` prompt; in copy-paste snippets inside numbered steps, omit it. Use inline code for commands, paths, environment variables, and literals.
-- Structure: open with a plain description of what the project or document covers. Long READMEs may use a table of contents. Use numbered steps for procedures, bullets for options and supported items, and sibling links to deeper docs.
+- Emphasis: bold only critical words or short constraints (`**MUST**`, `**NOT**`, `**relative**`, `**EXCEPT**`). No bold labels on ordinary list items. For a single soft emphasis word in prose, use italics (`you _should_ increase version specifiers`). Prefer parentheses over em dashes for asides.
+- Code: fence blocks with a language tag where possible. Omit the `$` prompt in bash blocks, even with output; annotate lines with trailing comments instead (`uv run pytest  # runs --cov by default`, `# Hello, thegamecracks!`). Use inline code for commands, paths, environment variables, and literals. In inline command examples, bracket optional flags and angle-bracket placeholders (`uv add [--dev] <package>`).
+- Names: capitalize proper tool names (`Ruff`, `ty`, `uv`, `pytest`, `prek`, `rumdl`, `lychee`, `zizmor`, `Dependabot`, `GitHub`, `Coverage.py`, `Python`) and keep filenames lowercase (`pyproject.toml`, `.pre-commit-config.yaml`).
+- Structure: open with a plain description of what the project or document covers. Long READMEs may use a table of contents (`<!--TOC-->` markers for md-toc). Use numbered steps for procedures, bullets for options and supported items, and sibling links to deeper docs. In configuration sections, lead each subsection with a bare doc autolink, then describe the default and how to override it.
 - Warnings about destructive or non-obvious behavior should say what happens and what to do instead.
 
 ## Voice anchors
@@ -63,6 +64,9 @@ Short examples of the target sound:
 - "When unsure, run Ruff to format your code."
 - "Do **NOT** use the default Arsenal checkbox, as this will not function the same as our gamemode arsenals."
 - "If you get an error like `file is not a database` or `unsupported file format`, this may mean that the bot was unable to decrypt the database, or that the database hasn't yet been encrypted."
+- "Don't worry, you don't need to bump any versions in pyproject.toml yourself."
+- "If you don't want to blindly start a repository from this template, you can follow uv's guide on bootstrapping new projects."
+- "If you're not used to Python's packaging ecosystem, (3) will feel most familiar as it gives you a traditional `main.py` script you can run with `uv run main.py`."
 
 ## Paired examples
 
@@ -86,6 +90,6 @@ Before finishing, verify every section:
 
 - The register matches the document type, and hard rules are bold `MUST`/`NOT` while suggestions stay soft.
 - Concrete commands, paths, defaults, and limitations are present; promises are not inflated.
-- Spelling uses `-our`/`-ize`, the Oxford comma is used, and reference links/callouts/code fences follow the conventions above.
+- Spelling uses `-our`/`-ize`, the Oxford comma is used, and inline links/autolinks/callouts/code fences follow the conventions above.
 - Rhythm stays natural: no stacked fragments, forced triads, decorative headings, or bold labels.
 - `humanizer` protections remain intact: quotations, claims, citations, names, dates, numbers, and conclusions are unchanged. One-off typos and slips from drafts are not copied.
