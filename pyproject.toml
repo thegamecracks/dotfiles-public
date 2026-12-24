@@ -11,6 +11,7 @@ dependencies = []
 
 [tool.ruff]
 line-length = 100
+extend-exclude = ["stow"]
 
 [tool.ruff.lint]
 select = ["ALL"]
@@ -66,6 +67,7 @@ exclude = [
     ".git",
     ".github",
     "node_modules",
+    "stow",
     "vendor",
 ]
 respect-gitignore = true
@@ -91,6 +93,9 @@ names = [
     "zizmor",
 ]
 whole-words = true
+
+[tool.ty.src]
+exclude = ["stow"]
 
 [tool.uv]
 exclude-newer = "7 days"
