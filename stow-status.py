@@ -4,7 +4,9 @@
 from __future__ import annotations
 
 import argparse
+import os
 import re
+import shlex
 import sys
 from pathlib import Path
 
@@ -100,6 +102,99 @@ def classify_target(
     return status
 
 
+def contains_ignored(
+    package_path: Path,
+    rel: Path,
+    path_re: re.Pattern[str] | None,
+    segment_re: re.Pattern[str] | None,
+) -> bool:
+    """Return whether a package directory contains any ignored entries."""
+    try:
+        entries = list(package_path.iterdir())
+    except OSError:
+        return True
+    for entry in entries:
+        entry_rel = rel / entry.name
+        if is_ignored(entry_rel, path_re, segment_re):
+            return True
+        if (
+            entry.is_dir()
+            and not entry.is_symlink()
+            and contains_ignored(entry, entry_rel, path_re, segment_re)
+        ):
+            return True
+    return False
+
+
+def symlink_matches(package_path: Path, target_path: Path) -> bool:
+    """Return whether target_path is a symlink resolving to package_path."""
+    if not target_path.is_symlink():
+        return False
+    try:
+        return target_path.resolve(strict=True) == package_path.resolve(strict=True)
+    except OSError:
+        return False
+
+
+def entry_matches(
+    package_path: Path,
+    target_path: Path,
+    rel: Path,
+    path_re: re.Pattern[str] | None,
+    segment_re: re.Pattern[str] | None,
+) -> bool:
+    """Return whether a target entry mirrors one package entry."""
+    if package_path.is_dir() and not package_path.is_symlink():
+        if target_path.is_symlink():
+            return symlink_matches(package_path, target_path) and not contains_ignored(
+                package_path,
+                rel,
+                path_re,
+                segment_re,
+            )
+        return target_path.is_dir() and foldable_tree(
+            package_path,
+            target_path,
+            rel,
+            path_re,
+            segment_re,
+        )
+    return symlink_matches(package_path, target_path)
+
+
+def foldable_tree(
+    package_path: Path,
+    target_path: Path,
+    rel: Path,
+    path_re: re.Pattern[str] | None,
+    segment_re: re.Pattern[str] | None,
+) -> bool:
+    """Return whether target_path exactly mirrors package_path without extras or ignored entries."""
+    try:
+        entries = sorted(package_path.iterdir(), key=lambda p: p.name)
+        target_entries = list(target_path.iterdir())
+    except OSError:
+        return False
+
+    package_names = {entry.name for entry in entries}
+    if any(entry.name not in package_names for entry in target_entries):
+        return False
+
+    for entry in entries:
+        entry_rel = rel / entry.name
+        if is_ignored(entry_rel, path_re, segment_re):
+            return False
+        if not entry_matches(
+            entry,
+            target_path / entry.name,
+            entry_rel,
+            path_re,
+            segment_re,
+        ):
+            return False
+    return True
+
+
 def walk_package(
     package_dir: Path,
     target_dir: Path,
@@ -163,10 +258,19 @@ def main() -> int:
     path_re, segment_re = read_ignore_regexps(package_dir)
     results = walk_package(package_dir, target_dir, path_re, segment_re)
 
-    statuses = ("folded", "unfolded", "missing", "conflict")
+    statuses = ("folded", "foldable", "unfolded", "missing", "conflict")
     grouped: dict[str, list[Path]] = {status: [] for status in statuses}
     for rel, status in results:
-        grouped[status].append(rel)
+        if status == "unfolded" and foldable_tree(
+            package_dir / rel,
+            target_dir / rel,
+            rel,
+            path_re,
+            segment_re,
+        ):
+            grouped["foldable"].append(rel)
+        else:
+            grouped[status].append(rel)
 
     for status in statuses:
         entries = grouped[status]
@@ -175,6 +279,16 @@ def main() -> int:
         print(f"{status} ({len(entries)})")
         for rel in entries:
             print(f"  {rel.as_posix()}")
+        if status == "foldable":
+            for rel in entries:
+                target_path = target_dir / rel
+                package_path = package_dir / rel
+                link_target = os.path.relpath(package_path, target_path.parent)
+                target_arg = shlex.quote(str(target_path))
+                print(
+                    f"rm -r -- {target_arg} && ln -s -- "
+                    f"{shlex.quote(link_target)} {target_arg}",
+                )
     return 0
 
 
