@@ -237,15 +237,15 @@ def main() -> int:
         "-p",
         "--package",
         type=Path,
-        default=script_dir,
-        help="stow package directory (default: directory containing this script)",
+        default="stow",
+        help="stow package directory (default: %(default)s)",
     )
     parser.add_argument(
         "-t",
         "--target",
         type=Path,
         default=None,
-        help="stow target directory (default: parent of the package directory)",
+        help="stow target directory (default: parent of script directory)",
     )
     args = parser.parse_args()
 
@@ -253,7 +253,7 @@ def main() -> int:
     if not package_dir.is_dir():
         print(f"error: package directory not found: {args.package}", file=sys.stderr)
         return 1
-    target_dir = (args.target or package_dir.parent).resolve()
+    target_dir = (args.target or script_dir.parent).resolve()
 
     path_re, segment_re = read_ignore_regexps(package_dir)
     results = walk_package(package_dir, target_dir, path_re, segment_re)

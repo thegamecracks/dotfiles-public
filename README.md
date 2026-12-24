@@ -8,10 +8,13 @@
 
 ```bash
 cd dotfiles-public
-stow .
-stow .pi
-stow --adopt .
+stow stow  	        # stow the "stow" directory in this repo (aptly named)
+stow --adopt stow   # migrate files to this repository
 ```
+
+Run above commands from repo root. If in subdirectory, you need to manually set
+the stow dir and target (output) dir with `-d/--dir` and `-t/--target`. Kind of
+a hassle.
 
 ## Folding
 
