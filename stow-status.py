@@ -229,8 +229,7 @@ def main() -> int:
     script_dir = Path(__file__).resolve().parent
     parser = argparse.ArgumentParser(
         description=(
-            "Classify directories in a GNU Stow package by their state in the "
-            "target directory."
+            "Classify directories in a GNU Stow package by their state in the target directory."
         ),
     )
     parser.add_argument(
@@ -286,8 +285,7 @@ def main() -> int:
                 link_target = os.path.relpath(package_path, target_path.parent)
                 target_arg = shlex.quote(str(target_path))
                 print(
-                    f"rm -r -- {target_arg} && ln -s -- "
-                    f"{shlex.quote(link_target)} {target_arg}",
+                    f"rm -r -- {target_arg} && ln -s -- {shlex.quote(link_target)} {target_arg}",
                 )
     return 0
 

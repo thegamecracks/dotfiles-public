@@ -74,9 +74,9 @@ have external/untracked files, and `foldable` prints directories I could fold.
 Every foldable directory is accompanied with the necessary `rm` + `ln -s`
 command to fold it. Looks scary!
 
-Don't blindly run every `rm` command. Decide exactly which directories you
-want to fold, like `.agents`, and run that command. Run `./stow-status.py`
-afterward to make sure it worked.
+Don't blindly run every `rm` command. Decide exactly which directories you want
+to fold, like `.agents`, and run that command. Run `./stow-status.py` afterward
+to make sure it worked.
 
 Conveniently the `unfolded` section also gives me hints on which directories are
 mismatched. `.pi/agent/prompts` had an extra prompt template I wanted to
