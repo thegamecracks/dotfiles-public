@@ -12,11 +12,11 @@ prints the full command reference.
 | `Set Shell "bash"` | shell to drive | bash, zsh, fish, and others |
 | `Set Columns 80`, `Set Rows 24` | terminal size in character cells | preferred; not with `Width`/`Height` on the same axis |
 | `Set Width 1200`, `Set Height 600` | terminal pixel size | use only for a fixed pixel output |
-| `Set FontSize 32`, `Set FontFamily "JetBrains Mono"` | font | family must be installed |
+| `Set FontSize 32`, `Set FontFamily "Cascadia Code"` | font | family must be installed |
 | `Set LetterSpacing 1.0`, `Set LineHeight 1.2` | metrics | |
 | `Set Theme "Dracula"` | color theme by name | or inline JSON `{"background": "#...", ...}` |
 | `Set Padding 20` | inner padding in pixels | |
-| `Set Margin 40`, `Set MarginFill "#000000"` | outer margin and its fill | fill may be an image path |
+| `Set Margin 20`, `Set MarginFill "#1e1e2e"` | outer margin and its fill | fill may be an image path |
 | `Set WindowBar Colorful` | fake title bar | Rings, RingsRight, Colorful, ColorfulRight |
 | `Set WindowBarSize 40`, `Set BorderRadius 8` | bar height, corner radius | |
 | `Set TypingSpeed 50ms` | delay between typed characters | override per line with `Type@10ms` |

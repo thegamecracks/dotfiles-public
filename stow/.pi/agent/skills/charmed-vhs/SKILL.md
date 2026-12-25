@@ -23,7 +23,9 @@ and no longer needs `ttyd` or a headless browser.
 3. Check that `VHS_PUBLISH` is unset, then render with `vhs demo.tape`. If a
    command fails or a wait times out, fix the command or expected text and
    rerun validation and rendering.
-4. Inspect the generated animation for readable text, complete output, and the
+4. If a GIF is too large for its size limit, try lowering `FontSize` and
+   compressing with `gifsicle -O3 --lossy=30 demo.gif -o demo.gif`.
+5. Inspect the generated animation for readable text, complete output, and the
    intended final frame. Review its contents before sharing it.
 
 ## Commands
@@ -65,6 +67,7 @@ Output demo.mp4
 Require bash
 
 Set Shell "bash"
+Set FontFamily "Cascadia Code"
 Set FontSize 24
 Set Columns 80
 Set Rows 24
@@ -74,14 +77,17 @@ Set TypingSpeed 40ms
 Set WindowBar Colorful
 Set BorderRadius 8
 Set MarginFill "#1e1e2e"
-Set Margin 40
+Set Margin 20
+Set WaitTimeout 30s
 
 Hide
 Type "export PS1='$ '" Enter
 Type "clear" Enter
 Show
 
-Type "echo 'project: site'; echo 'task: build'; echo rea''dy" Enter
+Type "echo 'project: site'; echo 'task: build'; echo rea''dy"
+Sleep 1s
+Enter
 Wait+Screen /ready/
 Sleep 2s
 ```
@@ -92,8 +98,21 @@ Commands run top to bottom in a real shell inside a headless terminal.
 output is visible, `Wait` on a known completion string rather than guessing a
 sleep, and end with `Sleep 2s` so the last frame lingers before the loop.
 
-Size the terminal in character cells with `Set Columns` and `Set Rows`.
-Use `Set Width` and `Set Height` only when you need a fixed pixel size.
+## House conventions
+
+- Size the terminal in character cells with `Set Columns` and `Set Rows`.
+  Use `Set Width` and `Set Height` only when you need a fixed pixel size.
+- Prefer `Set FontFamily "Cascadia Code"`. Verify it is installed before
+  rendering; if it is missing, choose another installed monospace font and set
+  it explicitly so it does not fall back silently.
+- Use `Set Margin 20` and `Set Padding 20`, with
+  `Set Theme "Catppuccin Mocha"`, `Set MarginFill "#1e1e2e"`,
+  `Set WindowBar Colorful`, `Set BorderRadius 8`, and `Set WaitTimeout 30s`.
+- For commands shown on screen, put `Sleep 1s` between `Type` and `Enter` so
+  the command is readable before it runs. Hidden setup does not need the pause.
+- Keep GIFs small. A smaller `FontSize` such as `18` shrinks the rendered
+  output, and `gifsicle -O3 --lossy=30 demo.gif -o demo.gif` compresses it
+  afterward.
 
 Read [references/tape-syntax.md](references/tape-syntax.md) for every `Set`
 option (fonts, themes, terminal size, window bar, framerate, loop
@@ -113,8 +132,15 @@ files out of commits. An isolated skill install does not include the Go example.
 Output tui.gif
 Require go
 Set Shell "bash"
+Set FontFamily "Cascadia Code"
 Set Columns 80
 Set Rows 24
+Set Theme "Catppuccin Mocha"
+Set Padding 20
+Set WindowBar Colorful
+Set BorderRadius 8
+Set MarginFill "#1e1e2e"
+Set Margin 20
 Set WaitTimeout 60s
 
 Hide
@@ -124,7 +150,9 @@ Wait+Screen /build-ok/
 Type "clear" Enter
 Show
 
-Type "./vhs-app" Enter
+Type "./vhs-app"
+Sleep 1s
+Enter
 Wait+Screen /space toggles the dialog/
 Space
 Wait+Screen /a dialog on its own layer/
@@ -163,11 +191,13 @@ screenshot fixtures.
 - Forgetting `Output`. The tape runs and produces nothing.
 - A `Set` after `Hide` or the first `Type`. It is ignored with a warning; move
   settings to the top.
+- No `Sleep 1s` between `Type` and `Enter` for a visible command. The command
+  runs before the viewer can read it.
 - No `Sleep` after `Enter`. The command's output never makes it into a frame.
 - Waiting on the prompt inside an alt screen program. Use `Wait+Screen` with
   text the program draws.
-- Recording with a font that is not installed. vhs falls back silently and
-  the demo looks different on every machine.
+- Recording with a font that is not installed, including Cascadia Code. vhs
+  falls back silently and the demo looks different on every machine.
 
 ## Older versions
 
