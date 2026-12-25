@@ -12,8 +12,9 @@ anything by accident.
 
 The documented baseline is [vhs 2.0.1](https://github.com/charmbracelet/vhs/tree/v2.0.1);
 check `vhs --version` and validate with the version you will use to render.
-VHS needs `ffmpeg` on its process PATH. VHS 2 renders the terminal itself
-and no longer needs `ttyd` or a headless browser.
+See the [vhs 2.0.1 README](https://raw.githubusercontent.com/charmbracelet/vhs/refs/tags/v2.0.1/README.md)
+for the upstream reference. VHS needs `ffmpeg` on its process PATH. VHS 2
+renders the terminal itself and no longer needs `ttyd` or a headless browser.
 
 ## Workflow
 
@@ -78,7 +79,6 @@ Set WindowBar Colorful
 Set BorderRadius 8
 Set MarginFill "#1e1e2e"
 Set Margin 20
-Set WaitTimeout 30s
 
 Hide
 Type "export PS1='$ '" Enter
@@ -88,15 +88,18 @@ Show
 Type "echo 'project: site'; echo 'task: build'; echo rea''dy"
 Sleep 1s
 Enter
-Wait+Screen /ready/
+Wait /^\$$/
 Sleep 2s
 ```
 
 Commands run top to bottom in a real shell inside a headless terminal.
 `Output` may appear more than once and the extension picks the format.
 `Require` fails fast if a program is missing. `Sleep` after every command so
-output is visible, `Wait` on a known completion string rather than guessing a
-sleep, and end with `Sleep 2s` so the last frame lingers before the loop.
+output is visible, wait for completion rather than guessing a sleep, and end
+with `Sleep 3s` so the last frame lingers before the loop. Prefer waiting on
+the PS1 prompt line first, such as `Wait /^\$$/` after `export PS1='$ '`;
+use more complex matching only when necessary, such as checking a sentinel
+for a command whose failure matters or running a TUI.
 
 ## House conventions
 
@@ -107,7 +110,13 @@ sleep, and end with `Sleep 2s` so the last frame lingers before the loop.
   it explicitly so it does not fall back silently.
 - Use `Set Margin 20` and `Set Padding 20`, with
   `Set Theme "Catppuccin Mocha"`, `Set MarginFill "#1e1e2e"`,
-  `Set WindowBar Colorful`, `Set BorderRadius 8`, and `Set WaitTimeout 30s`.
+  `Set WindowBar Colorful`, and `Set BorderRadius 8`.
+- Leave `WaitTimeout` at its 15s default. Set it globally only when
+  overriding that default is genuinely necessary, or set a single wait's
+  timeout with `Wait@30s /pattern/`.
+- Wait on the PS1 prompt line first, for example `Wait /^\$$/` after setting
+  `export PS1='$ '`. Use `Wait+Screen` and other complex matching only when
+  necessary, such as for TUIs or success sentinels.
 - For commands shown on screen, put `Sleep 1s` between `Type` and `Enter` so
   the command is readable before it runs. Hidden setup does not need the pause.
 - Keep GIFs small. A smaller `FontSize` such as `18` shrinks the rendered
@@ -141,7 +150,6 @@ Set WindowBar Colorful
 Set BorderRadius 8
 Set MarginFill "#1e1e2e"
 Set Margin 20
-Set WaitTimeout 60s
 
 Hide
 Type "export PS1='$ '" Enter
@@ -164,8 +172,8 @@ Type "q"
 Sleep 1s
 ```
 
-`Wait+Screen` is the tool for alternate screen apps, since the prompt never
-appears there. Keep `Columns` and `Rows` modest so text stays legible in a
+`Wait+Screen` is the tool for alternate screen apps, where the prompt line
+never appears. Keep `Columns` and `Rows` modest so text stays legible in a
 README.
 
 Wait for a success sentinel after the build, not for the prompt: a failed

@@ -25,7 +25,9 @@ prints the full command reference.
 | `Set CursorBlink false` | turn off cursor blinking | enabled by default |
 | `Set WaitTimeout 15s`, `Set WaitPattern /\$/` | defaults for `Wait` | |
 
-`vhs themes` lists the theme names.
+`vhs themes` lists the theme names. Leave `WaitTimeout` unset unless its 15s
+default genuinely needs changing; prefer a per-wait override such as
+`Wait@30s /pattern/`.
 
 ## Columns and Rows
 
