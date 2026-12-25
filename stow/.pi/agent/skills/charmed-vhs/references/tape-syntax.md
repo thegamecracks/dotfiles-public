@@ -58,7 +58,7 @@ warning, except `Set TypingSpeed`, which works anywhere. `Set Shell` and
 | `Enter`, `Tab`, `Space`, `Backspace`, `Delete`, `Insert`, `Escape` | press, optionally `[count]` and `@delay` |
 | `Up`, `Down`, `Left`, `Right`, `PageUp`, `PageDown` | arrows and paging, same modifiers |
 | `Ctrl+C`, `Ctrl+Alt+Shift+X`, `Alt+key` | chords |
-| `Sleep 500ms`, `Sleep 2s` | pause |
+| `Sleep 500ms`, `Sleep 3s` | pause |
 | `Wait /regex/`, `Wait+Screen /regex/`, `Wait+Line /regex/`, `Wait@10s /regex/` | block until the line (or whole screen) matches, with timeout; default scope is Line |
 | `Hide`, `Show` | stop and resume capturing frames; setup goes between |
 | `Screenshot shot.png` | save a still |

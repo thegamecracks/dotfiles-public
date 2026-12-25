@@ -89,7 +89,7 @@ Type "echo 'project: site'; echo 'task: build'; echo rea''dy"
 Sleep 1s
 Enter
 Wait /^\$$/
-Sleep 2s
+Sleep 3s
 ```
 
 Commands run top to bottom in a real shell inside a headless terminal.
