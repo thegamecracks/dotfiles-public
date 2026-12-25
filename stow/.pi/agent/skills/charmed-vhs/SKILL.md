@@ -66,8 +66,8 @@ Require bash
 
 Set Shell "bash"
 Set FontSize 24
-Set Width 1200
-Set Height 640
+Set Columns 80
+Set Rows 24
 Set Theme "Catppuccin Mocha"
 Set Padding 20
 Set TypingSpeed 40ms
@@ -92,8 +92,11 @@ Commands run top to bottom in a real shell inside a headless terminal.
 output is visible, `Wait` on a known completion string rather than guessing a
 sleep, and end with `Sleep 2s` so the last frame lingers before the loop.
 
+Size the terminal in character cells with `Set Columns` and `Set Rows`.
+Use `Set Width` and `Set Height` only when you need a fixed pixel size.
+
 Read [references/tape-syntax.md](references/tape-syntax.md) for every `Set`
-option (fonts, themes, `Columns` and `Rows`, window bar, framerate, loop
+option (fonts, themes, terminal size, window bar, framerate, loop
 offset, wait defaults), the rules for where settings apply, and the full
 action list (keys and chords, `Wait` forms, `Screenshot`, text `Output`,
 clipboard, `Source`, scrolling).
@@ -110,8 +113,8 @@ files out of commits. An isolated skill install does not include the Go example.
 Output tui.gif
 Require go
 Set Shell "bash"
-Set Width 1000
-Set Height 600
+Set Columns 80
+Set Rows 24
 Set WaitTimeout 60s
 
 Hide
@@ -134,7 +137,7 @@ Sleep 1s
 ```
 
 `Wait+Screen` is the tool for alternate screen apps, since the prompt never
-appears there. Keep `Width` and `Height` modest so text stays legible in a
+appears there. Keep `Columns` and `Rows` modest so text stays legible in a
 README.
 
 Wait for a success sentinel after the build, not for the prompt: a failed

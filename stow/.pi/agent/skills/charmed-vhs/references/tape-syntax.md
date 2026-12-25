@@ -10,8 +10,8 @@ prints the full command reference.
 | Setting | Meaning | Note |
 |---------|---------|------|
 | `Set Shell "bash"` | shell to drive | bash, zsh, fish, and others |
-| `Set Width 1200`, `Set Height 600` | terminal pixel size | |
-| `Set Columns 80`, `Set Rows 24` | terminal size in cells | not with `Width` or `Height`; see below |
+| `Set Columns 80`, `Set Rows 24` | terminal size in character cells | preferred; not with `Width`/`Height` on the same axis |
+| `Set Width 1200`, `Set Height 600` | terminal pixel size | use only for a fixed pixel output |
 | `Set FontSize 32`, `Set FontFamily "JetBrains Mono"` | font | family must be installed |
 | `Set LetterSpacing 1.0`, `Set LineHeight 1.2` | metrics | |
 | `Set Theme "Dracula"` | color theme by name | or inline JSON `{"background": "#...", ...}` |
@@ -29,13 +29,17 @@ prints the full command reference.
 
 ## Columns and Rows
 
-`Columns` and `Rows` replace `Width` and `Height` per axis: vhs measures the
-font after applying `FontSize`, `FontFamily`, `LetterSpacing`, and
-`LineHeight`, then derives the pixel size, including padding, margin, and
-window bar. Combining `Width` with `Columns`, or `Height` with `Rows`, fails
-the render with `cannot set both ...` in either order. If the measured grid
-never matches, the render fails rather than recording at the wrong size.
-`vhs validate` checks none of this, and accepts a non numeric value too.
+Prefer `Columns` and `Rows`: they size the terminal in character cells, the
+unit terminal programs lay out against. VHS measures the font after applying
+`FontSize`, `FontFamily`, `LetterSpacing`, and `LineHeight`, then derives the
+pixel size, including padding, margin, and window bar. Use `Width` and `Height`
+(pixels) only when you need a fixed pixel output, such as a specific image
+dimension.
+
+Combining `Width` with `Columns`, or `Height` with `Rows`, fails the render
+with `cannot set both ...` in either order. If the measured grid never matches,
+the render fails rather than recording at the wrong size. `vhs validate` checks
+none of this, and accepts a non numeric value too.
 
 ## Where settings apply
 

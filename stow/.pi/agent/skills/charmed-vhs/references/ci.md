@@ -45,7 +45,7 @@ For text assertions, add `Output golden.txt` and diff it against a committed
 copy. For deterministic screenshots in tests, `Set Theme` to a fixed theme,
 `Set FontFamily` to a font you ship, `Hide` the setup, and compare the
 `Screenshot` output. Theme and font are not enough on their own: pin the vhs
-and ffmpeg versions in CI, set `Width` and `Height` explicitly, feed the
+and ffmpeg versions in CI, set `Columns` and `Rows` explicitly, feed the
 program fixed input data, and `Wait` on drawn text rather than `Sleep` so
 timing differences do not change the frame. Treat all of those as inputs to
 the fixture.
