@@ -1,5 +1,5 @@
 {
-  "lastChangelogVersion": "1.11.0",
+  "lastChangelogVersion": "1.12.0",
   "defaultProvider": "openrouter",
   "defaultModel": "~deepseek/deepseek-flash-latest",
   "defaultTools": [
