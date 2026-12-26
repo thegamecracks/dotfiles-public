@@ -7,11 +7,11 @@ description: Search the web with Ceramic.ai's lexical search API through codemod
 
 Ceramic.ai Search is a lexical (keyword-based) search API for agents, not a semantic engine: it matches exact terms and does not infer intent or synonyms. Agent-readable docs: [Best practices](https://docs.ceramic.ai/api/search/best-practices.md) · [Official skill](https://docs.ceramic.ai/api/search/agent-skill.md) · [API reference](https://docs.ceramic.ai/api-reference/search.md) · [Docs index](https://docs.ceramic.ai/llms.txt). Docs pages are also served as Markdown by appending `.md` to the path.
 
-Every search reads the rules for each step before doing it. Queries written from memory hit the documented traps and return zero results.
+Read each step's rules before the first search of a session. Queries written from memory hit the documented traps and return zero results. Query rules in the reference files follow Ceramic's [best practices](https://docs.ceramic.ai/api/search/best-practices.md) unless marked **Observed**; observed rules are field notes that may differ from or go beyond the docs.
 
 1. **Preflight** — check the tools and credentials below, then run the probe.
-2. **Query** — read [Query rules](references/querying.md) before writing or retrying any query.
-3. **Call** — read [API call](references/api.md) before every tool call and on any error; then run the call.
+2. **Query** — read [Query rules](references/querying.md) before writing a query; reread when retrying after an unexpected result.
+3. **Call** — read [API call](references/api.md) once before the first call in a session and again on any error; repeated calls with the same shape need no re-read.
 4. **Answer** — read [Answer rules](references/answering.md) before writing citations; if a few query variants return nothing relevant, take the direct-fetch fallback there.
 
 ## Preflight

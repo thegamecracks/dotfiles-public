@@ -2,8 +2,12 @@
 
 [Best practices](https://docs.ceramic.ai/api/search/best-practices.md) recommends rewriting natural-language questions into precise keywords and issuing multiple simple queries rather than one over-optimized query. Start from the agent-readable docs index at https://docs.ceramic.ai/llms.txt; any docs page is also available as Markdown by appending `.md`.
 
+Rules on this page follow Ceramic's [Best practices](https://docs.ceramic.ai/api/search/best-practices.md) unless marked **Observed**; observed rules are field notes that may differ from or go beyond the docs.
+
 Convert the user's question into keyword queries of **2–8 words**.
 
+- **Do not send a bare single-token identifier.** The API accepts one word, but a lone handle, username, or package name gives the index nothing to disambiguate. Add likely context terms such as a platform (`github`, `reddit`), role (`author`, `maintainer`), or the matching site or domain name. Observed: a bare username returned only unrelated pages, while the handle plus a platform name surfaced relevant pages.
+- **Avoid vague or abstract queries** (`technology trends`, `how people feel about AI`) and **misspelled or loosely related terms**; lexical matching relies on exact spelling and concrete terms. Rewrite conversational questions before searching.
 - Extract specific entities, topics, locations, and dates.
 - **Keep every hard constraint** from the question: the entity, city, state or country, year, product, company, team, league, or event. Dropping one returns results about the wrong thing.
 - Replace relative time words such as `latest`, `current`, `recent`, `this year`, or `today` with the specific year or date. Use the current date from your context, or run `date` if you are unsure.
@@ -40,10 +44,10 @@ Issue the variants in parallel and merge or rank the results yourself.
 
 - **Exact phrases:** wrap in double quotes (`"security deposit return"`). Observed behavior: an exact phrase that exists works well; a nonsense quoted phrase returned 0 (the docs describe fallback to individual words, so don't count on it).
 - **OR:** uppercase `OR` between terms or phrases, grouped with parentheses: `(orange marmalade OR jam) recipe`. Lowercase `or` is treated as a literal term. `AND` is unnecessary; terms are combined by default.
-- **Punctuation:** avoid everything except `-`, `+`, and `_`. Hyphens work (`machine-learning` ≈ `machine learning`), and `C++` works.
-- **Version numbers:** dots are the biggest trap. `OAuth 2.0`, `node.js`, `next.js`, `asp.net`, and `python 3.13` returned 0 results or unrelated garbage. Write `OAuth 2`, `OAuth2`, `oauth 2 0`, `node js`, `next js`, `asp net`, or `python 3 13` instead. The docs' own `OAuth 2.0` example does not reflect this observed behavior; keep splitting dots in version numbers.
+- **Punctuation:** **(Observed)** avoid everything except `-`, `+`, and `_`. Hyphens work (`machine-learning` ≈ `machine learning`), and `C++` works.
+- **Version numbers:** **(Observed)** dots are the biggest trap. `OAuth 2.0`, `node.js`, `next.js`, `asp.net`, and `python 3.13` returned 0 results or unrelated garbage. Write `OAuth 2`, `OAuth2`, `oauth 2 0`, `node js`, `next js`, `asp net`, or `python 3 13` instead. The docs' own `OAuth 2.0` example does not reflect this observed behavior; keep splitting dots in version numbers.
 - **Unsupported content** ([docs](https://docs.ceramic.ai/api/search/best-practices.md)): slashes/URLs/file paths, numbers with commas, and non-Latin characters. Observed: URLs and non-Latin queries returned malformed or empty responses; `1,000,000 users` only matched `users`. Ceramic indexes English pages only ([FAQ](https://docs.ceramic.ai/resources/faqs.md)).
-- **`site:` is documented but unreliable in practice.** `site:oauth.net oauth` returned oauth.net pages, but `site:github.com actions workflow`, `site:docs.python.org asyncio tutorial`, `site:wikipedia.org pricing`, `site:bbc.com news`, and `site:nytimes.com news` all returned 0. Include the domain as a keyword instead, and verify.
+- **`site:` is documented but unreliable in practice (Observed).** `site:oauth.net oauth` returned oauth.net pages, but `site:github.com actions workflow`, `site:docs.python.org asyncio tutorial`, `site:wikipedia.org pricing`, `site:bbc.com news`, and `site:nytimes.com news` all returned 0. Include the domain as a keyword instead, and verify.
 
 ## Result quality and follow-up
 
