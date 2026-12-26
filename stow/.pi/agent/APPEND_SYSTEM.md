@@ -34,9 +34,10 @@ curl -sI <url>                                        # status + headers
 curl -s -o page.html -w '%{http_code} %{time_total}\n' <url>
 ```
 
-Two traps:
+Traps:
 
 - `2>/dev/null` on every `mq-crawl`; its log/stats block goes to stderr and turns scripted output into noise.
+- Omitting `--depth` means unlimited crawl depth, not depth 1; pass `--depth 0` for a single page.
 - Plain output is one value per line, which is usually what you want. `-F json` wraps Markdown nodes in `Fragment`/`Text` structures instead.
 
 For JS-rendered pages (`--headless`), multi-page crawls (`--depth 2 --allowed-domains <domain>`), `-o DIR`, and `http()` for POST/auth inside a query, read `/home/thegamecracks/.agents/skills/web-scraping/SKILL.md`.
