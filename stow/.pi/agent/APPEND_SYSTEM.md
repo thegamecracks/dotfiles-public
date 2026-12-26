@@ -1,3 +1,9 @@
+## Web searching
+
+For web searches, use ceramic.ai MCP through codemode: `tools.mcp__ceramicai__ceramic_search({query, maxResults?, maxDescriptionLength?})`.
+
+- `maxResults` is capped at 20 (default 10); `maxDescriptionLength` has an unexpected minimum of 1000 (default 3000), so smaller values fail validation.
+
 ## mq-crawl cheatsheet
 
 Use `mq-crawl` for a page you want to _read_ — docs, a blog post, an issue, or a README. One command returns the whole page as Markdown with nav, sidebars, and scripts stripped, ready to read or query.
