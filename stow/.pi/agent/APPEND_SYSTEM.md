@@ -67,10 +67,11 @@ mq '.code.value' <file>          # code blocks
 mq 'identity' <file>
 ```
 
-Three syntax traps cost more than the query saves:
+Syntax traps that cost more than the query saves:
 
 - `section::*` needs `-A` (it takes an array of nodes). Without it the error is a misleading "not defined".
 - Property access after an index breaks — write `.[0] | ."children"`, and quote dict keys.
 - `or` is prefix-only: `or(a, b)`, not `a or b`.
+- `.h` is a stream of nodes, not an array: `map(...)` on it fails with "Invalid types for foreach" unless you pass `-A` to collect into an array.
 
 To go deeper — the full selector list, `-U` in-place edits, `--stream`, multi-file aggregation, `section::filter_sections` — read `/home/thegamecracks/.agents/skills/processing-markdown/SKILL.md`.
