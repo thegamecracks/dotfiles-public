@@ -48,5 +48,5 @@ Issue the variants in parallel and merge or rank the results yourself.
 ## Result quality and follow-up
 
 - Quality is uneven and volume is low: some queries return 0, and generic queries can surface old or irrelevant pages. Prefer precise keyword queries and fetch/verify candidate pages with `mq-crawl` rather than trusting titles, rankings, or excerpts.
-- Empty results are normal. Retry with simpler terms, remove punctuation and version dots, add synonyms, reorder terms, or split into multiple queries.
+- Empty results are normal. Retry with simpler terms, remove punctuation and version dots, add synonyms, reorder terms, or split into multiple queries. If several variants still return nothing relevant, stop retrying and use the direct-fetch fallback in [answering.md](answering.md).
 - For fetching and reading result pages, use the `web-scraping` skill (`mq-crawl`).
