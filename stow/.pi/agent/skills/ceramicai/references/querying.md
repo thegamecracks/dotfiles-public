@@ -49,4 +49,5 @@ Issue the variants in parallel and merge or rank the results yourself.
 
 - Quality is uneven and volume is low: some queries return 0, and generic queries can surface old or irrelevant pages. Prefer precise keyword queries and fetch/verify candidate pages with `mq-crawl` rather than trusting titles, rankings, or excerpts.
 - Empty results are normal. Retry with simpler terms, remove punctuation and version dots, add synonyms, reorder terms, or split into multiple queries. If several variants still return nothing relevant, stop retrying and use the direct-fetch fallback in [answering.md](answering.md).
+- Versioned topics are a weak spot. Splitting dots (`python 3 15 whatsnew`) still fails to isolate a version, and the index can lag recent releases even when older documentation-family pages exist. A quoted phrase such as `"What's New In Python"` finds the docs family but not necessarily the current version. After two or three dot-free variants with no official result, fetch the docs directly rather than rewriting further.
 - For fetching and reading result pages, use the `web-scraping` skill (`mq-crawl`).
