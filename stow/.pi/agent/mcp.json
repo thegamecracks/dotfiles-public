@@ -14,7 +14,7 @@
     "ceramicai": {
       "url": "https://mcp.ceramic.ai/mcp",
       "headers": {
-        "Authorization": "Bearer ${CERAMIC_AI_API_KEY}"
+        "Authorization": "Bearer ${CERAMIC_API_KEY}"
       }
     }
   }

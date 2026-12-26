@@ -21,4 +21,4 @@
 ## Key and auth failures
 
 - Never print, echo, or log the API key.
-- If `CERAMIC_AI_API_KEY` is missing or the API returns `401`, stop and tell the user to create a key at https://platform.ceramic.ai/keys, then set it as `CERAMIC_AI_API_KEY` in `~/.pi/agent/mcp.json`.
+- If `CERAMIC_API_KEY` is missing or the API returns `401`, stop and tell the user to create a key at https://platform.ceramic.ai/keys, then set it as `CERAMIC_API_KEY` in `~/.pi/agent/mcp.json`.

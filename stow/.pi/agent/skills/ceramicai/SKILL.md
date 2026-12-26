@@ -11,7 +11,7 @@ For any search: run the preflight below, rewrite the question into 2–8 word ke
 
 ## Preflight
 
-The skill depends on two optional pieces: the `codemode` tool and the `ceramicai` MCP server. Both are enabled in `~/.pi/agent/settings.json` via `builtin:mcp` and `builtin:codemode`; credentials live in `~/.pi/agent/mcp.json` (`Authorization: Bearer ${CERAMIC_AI_API_KEY}`).
+The skill depends on two optional pieces: the `codemode` tool and the `ceramicai` MCP server. Both are enabled in `~/.pi/agent/settings.json` via `builtin:mcp` and `builtin:codemode`; credentials live in `~/.pi/agent/mcp.json` (`Authorization: Bearer ${CERAMIC_API_KEY}`).
 
 Check before searching:
 
