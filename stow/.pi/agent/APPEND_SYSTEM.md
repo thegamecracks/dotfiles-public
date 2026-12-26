@@ -38,6 +38,7 @@ Traps:
 
 - `2>/dev/null` on every `mq-crawl`; its log/stats block goes to stderr and turns scripted output into noise.
 - Omitting `--depth` means unlimited crawl depth, not depth 1; pass `--depth 0` for a single page.
+- Exit status is unreliable for network failures: an HTTP 404 exits 1, but an unresolvable host can exit 0 with empty stdout and empty stderr. Check that output is nonempty.
 - Plain output is one value per line, which is usually what you want. `-F json` wraps Markdown nodes in `Fragment`/`Text` structures instead.
 
 For JS-rendered pages (`--headless`), multi-page crawls (`--depth 2 --allowed-domains <domain>`), `-o DIR`, and `http()` for POST/auth inside a query, read `/home/thegamecracks/.agents/skills/web-scraping/SKILL.md`.
