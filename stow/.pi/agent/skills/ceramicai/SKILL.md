@@ -5,7 +5,7 @@ description: Search the web with Ceramic.ai's lexical search API through codemod
 
 # Ceramic.ai web search
 
-Ceramic.ai Search is a lexical (keyword-based) search API for agents, not a semantic engine: it matches exact terms and does not infer intent or synonyms. [Best practices](https://docs.ceramic.ai/api/search/best-practices) · [FAQ](https://www.ceramic.ai/faq)
+Ceramic.ai Search is a lexical (keyword-based) search API for agents, not a semantic engine: it matches exact terms and does not infer intent or synonyms. Agent-readable docs: [Best practices](https://docs.ceramic.ai/api/search/best-practices.md) · [Official skill](https://docs.ceramic.ai/api/search/agent-skill.md) · [API reference](https://docs.ceramic.ai/api-reference/search.md) · [Docs index](https://docs.ceramic.ai/llms.txt). Docs pages are also served as Markdown by appending `.md` to the path.
 
 Every search reads the rules for each step before doing it. Queries written from memory hit the documented traps and return zero results.
 

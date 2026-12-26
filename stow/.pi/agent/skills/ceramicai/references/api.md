@@ -2,9 +2,9 @@
 
 ## Call shape
 
-- `query`: required string.
+- `query`: required string, 1–50 words.
 - `maxResults`: default 10, capped at 20.
-- `maxDescriptionLength`: default 3000, valid range 1000–8000. Values below 1000 fail validation.
+- `maxDescriptionLength`: default 3000, valid range 1000–8000. Values below 1000 fail validation. Lower it (1000–1500) for multi-query retrieval or a tight context window; raise it (6000–8000) for deep document analysis ([best practices](https://docs.ceramic.ai/api/search/best-practices.md)).
 - The response is a JSON **string** in `content[0].text`, not `structuredContent`:
 
   ```json
@@ -17,6 +17,7 @@
 
 - `summary.total_results` only counts returned results, capped by `maxResults`; it is not a true total, so use several queries for recall.
 - `description` is a raw page excerpt, not a summary.
+- Full schema and code samples: [Search API reference](https://docs.ceramic.ai/api-reference/search.md).
 
 ## Key and auth failures
 
