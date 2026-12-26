@@ -1,0 +1,9 @@
+# LightDM/Cinnamon starts the session through /etc/X11/Xsession, which sources
+# this file, but the session does not inherit variables from the systemd user
+# manager (environment.d). Source the NVIDIA shader cache settings so Steam and
+# games launched from the desktop see them.
+if [ -r "$HOME/.config/environment.d/nvidia-shadercache.conf" ]; then
+    set -a
+    . "$HOME/.config/environment.d/nvidia-shadercache.conf"
+    set +a
+fi
