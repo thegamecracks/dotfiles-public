@@ -3,6 +3,7 @@
 For web searches, use ceramic.ai MCP through codemode: `tools.mcp__ceramicai__ceramic_search({query, maxResults?, maxDescriptionLength?})`.
 
 - `maxResults` is capped at 20 (default 10); `maxDescriptionLength` has an unexpected minimum of 1000 (default 3000), so smaller values fail validation.
+- The response is a JSON *string* in `content[0].text`, not `structuredContent`: `{success, summary: {total_results, ...}, results: [{rank, title, url, description}]}`. Parse with `JSON.parse(r.content[0].text)`.
 
 ## mq-crawl cheatsheet
 
