@@ -29,7 +29,7 @@ If I end up unfolding a stowed directory that I shouldn't have unfolded,
 `stow --restow .` won't refold it.
 
 To help with this, I vibe coded a `./stow-status.py` script to determine which
-directories can be refolded:
+directories can be refolded (a read-only script):
 
 ```bash
 $ ./stow-status.py
@@ -84,5 +84,3 @@ discard, and `.pi/agent/git` was a leftover directory I had in my repo.
 
 There's also a `conflict` status that can be printed if this repo conflicts with
 another stow package.
-
-`./stow-status.py` should be purely read-only, but run at your own risk!
