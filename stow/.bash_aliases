@@ -12,9 +12,21 @@ alias python='uv run python'
 # alias winhome-unlock='sudo chmod 555 /mnt/c'
 
 # z and zi
-eval "$(zoxide init bash)"
-eval "$(ruff generate-shell-completion bash)"
-eval "$(ty generate-shell-completion bash)"
-eval "$(uv generate-shell-completion bash)"
-source <(kubectl completion bash)
-eval "$(fnm env --shell bash)"
+if command -v zoxide >/dev/null 2>&1; then
+    eval "$(zoxide init bash)"
+fi
+if command -v ruff >/dev/null 2>&1; then
+    eval "$(ruff generate-shell-completion bash)"
+fi
+if command -v ty >/dev/null 2>&1; then
+    eval "$(ty generate-shell-completion bash)"
+fi
+if command -v uv >/dev/null 2>&1; then
+    eval "$(uv generate-shell-completion bash)"
+fi
+if command -v kubectl >/dev/null 2>&1; then
+    source <(kubectl completion bash)
+fi
+if command -v fnm >/dev/null 2>&1; then
+    eval "$(fnm env --shell bash)"
+fi
