@@ -12,8 +12,11 @@ export BUN_INSTALL="$HOME/.bun"
 # Share CHROME with mq-crawl
 # https://github.com/harehare/mq/blob/v0.11.1/crates/mq-crawler/src/http_client.rs#L264
 # https://github.com/mattsse/chromiumoxide/blob/v0.9.1/src/detection.rs#L30
-CHROME="$(find "$HOME/.cache/puppeteer/chrome" -name chrome -type f | head -1)"
-export CHROME
+CHROME_CACHE="$HOME/.cache/puppeteer/chrome"
+if [ -d "$CHROME_CACHE" ]; then
+    CHROME="$(find "$CHROME_CACHE" -name chrome -type f | head -1)"
+    export CHROME
+fi
 
 # https://blog.lostinmyterminal.com/shell/2015/01/09/path-prepend.html
 path_append() {
