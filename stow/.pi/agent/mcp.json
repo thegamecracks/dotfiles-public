@@ -5,11 +5,11 @@
       "args": [
         "mcp"
       ],
-      "exposure": "hidden"
+      "enabled": false
     },
     "openrouter": {
       "url": "https://mcp.openrouter.ai/mcp",
-      "exposure": "hidden"
+      "enabled": false
     },
     "ceramicai": {
       "url": "https://mcp.ceramic.ai/mcp",
