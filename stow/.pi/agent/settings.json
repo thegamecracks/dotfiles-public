@@ -11,12 +11,6 @@
   "shellCommandPrefix": "shopt -s expand_aliases\neval \"$(grep '^alias ' ~/.bash_aliases)\"",
   "packages": [
     "npm:pi-inspect@0.6.0",
-    {
-      "source": "npm:pi-landstrip@0.25.3",
-      "extensions": [
-        "-dist/index.ts"
-      ]
-    },
     "npm:@xl0/pi-lovely-dev-tools@0.3.6",
     "npm:pi-cached-compaction@0.2.0",
     "npm:@ogulcancelik/pi-quit-and-delete@0.1.0",
