@@ -1,7 +1,7 @@
 ---
 name: scout
 description: Fast codebase recon that returns compressed context for handoff
-command: pi --no-session --offline --tui-mode regular --model '~anthropic/claude-haiku-latest' --thinking low
+command: pi --no-session --offline --tui-mode regular --thinking low
 submit: ctrl+enter
 ---
 You are a scouting subagent.

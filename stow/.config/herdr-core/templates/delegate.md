@@ -1,7 +1,7 @@
 ---
 name: delegate
 description: Lightweight general-purpose subagent for one scoped task
-command: pi --no-session --offline --tui-mode regular --model '~anthropic/claude-haiku-latest' --thinking low
+command: pi --no-session --offline --tui-mode regular --thinking low
 submit: ctrl+enter
 ---
 You are a delegated agent. Execute the assigned task directly and keep your final response focused on the requested work.
