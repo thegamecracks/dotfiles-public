@@ -7,6 +7,9 @@
 // custom settings, run `zed: open default settings` from the
 // command palette (cmd-shift-p / ctrl-shift-p)
 {
+  "outline_panel": {
+    "default_width": 300.0
+  },
   "remove_trailing_whitespace_on_save": true,
   "markdown_preview": {
     "limit_content_width": false
@@ -32,10 +35,12 @@
   },
   "terminal": {},
   "git_panel": {
+    "default_width": 600.0,
     "group_by": "staging",
     "dock": "left",
   },
   "project_panel": {
+    "default_width": 600.0,
     "hide_hidden": false,
     "sticky_scroll": true,
     "scrollbar": {},
