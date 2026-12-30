@@ -99,4 +99,3 @@ exclude = ["stow"]
 
 [tool.uv]
 exclude-newer = "7 days"
-exclude-newer-package = { uv-build = "3 days" }
