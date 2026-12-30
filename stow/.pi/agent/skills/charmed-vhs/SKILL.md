@@ -19,7 +19,8 @@ renders the terminal itself and no longer needs `ttyd` or a headless browser.
 ## Workflow
 
 1. Write a tape with output paths, fixed settings, and commands that work from
-   its intended working directory. Put every `Set` at the top.
+   its intended working directory. Put durable `Set` options at the top;
+   `TypingSpeed` may be changed around a block as shown in the examples.
 2. Check that the tape exists and is readable, then run `vhs validate demo.tape`.
 3. Check that `VHS_PUBLISH` is unset, then render with `vhs demo.tape`. If a
    command fails or a wait times out, fix the command or expected text and
@@ -81,8 +82,10 @@ Set MarginFill "#1e1e2e"
 Set Margin 20
 
 Hide
+Set TypingSpeed 0ms
 Type "export PS1='$ '" Enter
 Type "clear" Enter
+Set TypingSpeed 40ms
 Show
 
 Type "echo 'project: site'; echo 'task: build'; echo rea''dy"
@@ -152,10 +155,12 @@ Set MarginFill "#1e1e2e"
 Set Margin 20
 
 Hide
+Set TypingSpeed 0ms
 Type "export PS1='$ '" Enter
 Type "go build -o ./vhs-app ./charmed-lipgloss/overlay && echo build-''ok" Enter
 Wait+Screen /build-ok/
 Type "clear" Enter
+Set TypingSpeed 40ms
 Show
 
 Type "./vhs-app"
