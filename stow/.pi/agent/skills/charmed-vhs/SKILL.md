@@ -75,7 +75,7 @@ Set Columns 80
 Set Rows 24
 Set Theme "Catppuccin Mocha"
 Set Padding 20
-Set TypingSpeed 40ms
+Set TypingSpeed 50ms
 Set WindowBar Colorful
 Set BorderRadius 8
 Set MarginFill "#1e1e2e"
@@ -85,7 +85,7 @@ Hide
 Set TypingSpeed 0ms
 Type "export PS1='$ '" Enter
 Type "clear" Enter
-Set TypingSpeed 40ms
+Set TypingSpeed 50ms
 Show
 
 Type "echo 'project: site'; echo 'task: build'; echo rea''dy"
@@ -160,7 +160,7 @@ Type "export PS1='$ '" Enter
 Type "go build -o ./vhs-app ./charmed-lipgloss/overlay && echo build-''ok" Enter
 Wait+Screen /build-ok/
 Type "clear" Enter
-Set TypingSpeed 40ms
+Set TypingSpeed 50ms
 Show
 
 Type "./vhs-app"
