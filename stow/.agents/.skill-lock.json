@@ -52,15 +52,15 @@
       "updatedAt": "2026-11-07T19:20:24.647Z"
     },
     "domain-modeling": {
-      "commit": "c31e1691f9d22911b0819d8bf8e4624fdf190a9f",
+      "commit": "558baad362af1352fb24c7998d758ba15ed8d581",
       "installedAt": "2026-11-09T20:10:55.828Z",
       "pluginName": "mattpocock-skills",
-      "skillFolderHash": "6e2e1a485c9806f700102f7da1a5b0fa8a851dda",
+      "skillFolderHash": "90d03a77a5adb39531a69455cbf1f9bf7ef4fcd1",
       "skillPath": "skills/engineering/domain-modeling/SKILL.md",
       "source": "mattpocock/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/mattpocock/skills.git",
-      "updatedAt": "2026-12-06T17:45:16.780Z"
+      "updatedAt": "2026-12-31T06:21:40.576Z"
     },
     "gh": {
       "commit": "0c8853fe5d5b5ec65e967daaf026b1f8ea130771",
@@ -115,35 +115,35 @@
       "updatedAt": "2026-12-06T17:45:16.759Z"
     },
     "humanizer": {
-      "commit": "772ddef05eaca885ea74a24eb3ff56c96a200a3b",
+      "commit": "4440bf266fc1958ed52729e830c0c9139f6dbfc3",
       "installedAt": "2026-12-19T19:16:45.497Z",
-      "skillFolderHash": "8019cc2b931a53040910a4d8a725912091e6da0e",
+      "skillFolderHash": "17c770d62643337944ecac1fa76ebdff6e75dfdc",
       "skillPath": "skills/humanizer/SKILL.md",
       "source": "blader/humanizer",
       "sourceType": "github",
       "sourceUrl": "https://github.com/blader/humanizer.git",
-      "updatedAt": "2026-12-21T18:10:17.731Z"
+      "updatedAt": "2026-12-31T06:21:48.020Z"
     },
     "improve-codebase-architecture": {
-      "commit": "349eb107553f051004ac8fb48323ba4e0e804193",
+      "commit": "558baad362af1352fb24c7998d758ba15ed8d581",
       "installedAt": "2026-11-10T12:56:22.780Z",
       "pluginName": "mattpocock-skills",
-      "skillFolderHash": "613f044467ff738b3478f4bf1cdd876f34db7f74",
+      "skillFolderHash": "6fd33fb3ca9ce1aaad77dcd78dad6de1dd22a92c",
       "skillPath": "skills/engineering/improve-codebase-architecture/SKILL.md",
       "source": "mattpocock/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/mattpocock/skills.git",
-      "updatedAt": "2026-12-18T17:32:55.725Z"
+      "updatedAt": "2026-12-31T06:21:46.768Z"
     },
     "llm-wiki": {
-      "commit": "e01e48583609e6ad349d97f91f368682cf659e1f",
+      "commit": "fc98f3163f267aefb4da18051c04c16236cf402a",
       "installedAt": "2026-12-21T22:00:05.092Z",
-      "skillFolderHash": "abf2c61ff3d56fd6195ccf440c5f9d9eb7f4ccf2",
-      "skillPath": "llm-wiki/SKILL.md",
+      "skillFolderHash": "66edd53e8286ebaea2c2e7d74ed23883270ddb33",
+      "skillPath": "skills/llm-wiki/SKILL.md",
       "source": "joshuadavidthomas/agent-skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/joshuadavidthomas/agent-skills.git",
-      "updatedAt": "2026-12-21T22:00:05.092Z"
+      "updatedAt": "2026-12-31T06:21:48.905Z"
     },
     "pr": {
       "commit": "5863806dd4e15c63174bee4e7515a4256792ecfa",
@@ -157,14 +157,14 @@
       "updatedAt": "2026-11-16T21:28:07.634Z"
     },
     "processing-markdown": {
-      "commit": "cc308a2e6efa62850fc32e7c07d8171afaabf931",
+      "commit": "4a668be31541375939a2a307969511b17f11ce89",
       "installedAt": "2026-12-01T12:45:02.750Z",
-      "skillFolderHash": "ccee4f64d77e6af9414e6d02c26190f94c729b65",
+      "skillFolderHash": "67adeea6e590763a8b68b0816a3f82e236ad0555",
       "skillPath": "skills/processing-markdown/SKILL.md",
       "source": "harehare/mq",
       "sourceType": "github",
       "sourceUrl": "https://github.com/harehare/mq.git",
-      "updatedAt": "2026-12-01T12:45:02.750Z"
+      "updatedAt": "2026-12-31T06:21:50.342Z"
     },
     "prototype": {
       "commit": "c31e1691f9d22911b0819d8bf8e4624fdf190a9f",
@@ -189,14 +189,14 @@
       "updatedAt": "2026-12-21T18:10:29.252Z"
     },
     "typst": {
-      "commit": "d2721226ef21b15ecbccb440a344302205027366",
+      "commit": "9323c4495b369acfdb7540debffd59b9339b4035",
       "installedAt": "2026-12-18T17:31:55.285Z",
-      "skillFolderHash": "a46ab6b04c2432dfbb3774adbe6061ef9afebc3b",
+      "skillFolderHash": "f12ba5f8ad0fef639fb04c18f463541fcc1d5dcb",
       "skillPath": "skills/typst/SKILL.md",
       "source": "lucifer1004/claude-skill-typst",
       "sourceType": "github",
       "sourceUrl": "https://github.com/lucifer1004/claude-skill-typst.git",
-      "updatedAt": "2026-12-21T18:10:17.753Z"
+      "updatedAt": "2026-12-31T06:21:50.372Z"
     },
     "web-scraping": {
       "commit": "cc308a2e6efa62850fc32e7c07d8171afaabf931",
@@ -209,44 +209,34 @@
       "updatedAt": "2026-12-01T12:45:02.751Z"
     },
     "writing": {
-      "commit": "e01e48583609e6ad349d97f91f368682cf659e1f",
+      "commit": "fc98f3163f267aefb4da18051c04c16236cf402a",
       "installedAt": "2026-12-21T22:00:05.092Z",
       "skillFolderHash": "b0fbdaca08205077c6b52652ee9b87e7df038926",
-      "skillPath": "writing/SKILL.md",
+      "skillPath": "skills/writing/SKILL.md",
       "source": "joshuadavidthomas/agent-skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/joshuadavidthomas/agent-skills.git",
-      "updatedAt": "2026-12-21T22:00:05.092Z"
-    },
-    "writing-cli-skills": {
-      "commit": "e01e48583609e6ad349d97f91f368682cf659e1f",
-      "installedAt": "2026-12-21T22:00:05.092Z",
-      "skillFolderHash": "4756edf9b351addab5de754015ea08ec6fbdaad0",
-      "skillPath": "writing-cli-skills/SKILL.md",
-      "source": "joshuadavidthomas/agent-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/joshuadavidthomas/agent-skills.git",
-      "updatedAt": "2026-12-21T22:00:05.092Z"
+      "updatedAt": "2026-12-31T06:21:48.908Z"
     },
     "writing-documentation": {
-      "commit": "e01e48583609e6ad349d97f91f368682cf659e1f",
+      "commit": "fc98f3163f267aefb4da18051c04c16236cf402a",
       "installedAt": "2026-12-21T22:00:05.092Z",
       "skillFolderHash": "5fea92de2281ad5a48bf8731adaabdda623e11a4",
-      "skillPath": "writing-documentation/SKILL.md",
+      "skillPath": "skills/writing-documentation/SKILL.md",
       "source": "joshuadavidthomas/agent-skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/joshuadavidthomas/agent-skills.git",
-      "updatedAt": "2026-12-21T22:00:05.092Z"
+      "updatedAt": "2026-12-31T06:21:48.913Z"
     },
     "writing-error-messages": {
-      "commit": "e01e48583609e6ad349d97f91f368682cf659e1f",
+      "commit": "fc98f3163f267aefb4da18051c04c16236cf402a",
       "installedAt": "2026-12-21T22:00:05.092Z",
       "skillFolderHash": "b1690832703fa7b3162081fa9b474ab9017974d0",
-      "skillPath": "writing-error-messages/SKILL.md",
+      "skillPath": "skills/writing-error-messages/SKILL.md",
       "source": "joshuadavidthomas/agent-skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/joshuadavidthomas/agent-skills.git",
-      "updatedAt": "2026-12-21T22:00:05.092Z"
+      "updatedAt": "2026-12-31T06:21:48.917Z"
     },
     "writing-for-agents": {
       "installedAt": "2026-11-07T19:20:24.647Z",
@@ -259,14 +249,14 @@
       "updatedAt": "2026-11-07T19:20:24.647Z"
     },
     "writing-for-humans": {
-      "commit": "e01e48583609e6ad349d97f91f368682cf659e1f",
+      "commit": "fc98f3163f267aefb4da18051c04c16236cf402a",
       "installedAt": "2026-12-21T22:00:05.092Z",
       "skillFolderHash": "23d9d6b15da4d3cf8934b265034d4d6b9e03a09d",
-      "skillPath": "writing-for-humans/SKILL.md",
+      "skillPath": "skills/writing-for-humans/SKILL.md",
       "source": "joshuadavidthomas/agent-skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/joshuadavidthomas/agent-skills.git",
-      "updatedAt": "2026-12-21T22:00:05.092Z"
+      "updatedAt": "2026-12-31T06:21:48.920Z"
     }
   },
   "version": 3
