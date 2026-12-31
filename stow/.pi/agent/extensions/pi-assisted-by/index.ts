@@ -8,7 +8,7 @@
  * Example commit message:
  *   fix: resolve null pointer
  *
- *   Assisted-by: Claude Sonnet 4 and pi.dev
+ *   Assisted-by: Claude Sonnet 4 (high) and pi.dev
  *
  * Also adds a system prompt rule telling the agent that its commits receive
  * the trailer automatically, so it does not mimic the trailer by hand.
@@ -53,6 +53,7 @@ export default function (pi: ExtensionAPI) {
     const modelName = model
       ? model.name || `${model.provider}/${model.id}`
       : "unknown";
+    const modelNameWithThinking = `${modelName} (${ctx.thinkingLevel})`;
 
     // Try git config first (invisible to the LLM)
     let templates: string[] = [];
@@ -75,7 +76,7 @@ export default function (pi: ExtensionAPI) {
 
     const trailers = templates.map((t) =>
       t
-        .replace(/\$model_?name/gi, () => modelName)
+        .replace(/\$model_?name/gi, () => modelNameWithThinking)
         .replace(/\$piversion/gi, () => piVersion),
     );
 
