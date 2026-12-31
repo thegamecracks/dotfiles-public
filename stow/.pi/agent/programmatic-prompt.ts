@@ -10,7 +10,9 @@ interface PromptSnapshot {
   };
 }
 
-const PRESERVE_DOCS_CWD = "/home/thegamecracks/.pi";
+function hasPiDirectory(path: string): boolean {
+  return path.split(/[\\/]+/).includes(".pi");
+}
 
 /**
  * Remove every `<tag>...</tag>` block from `prompt`, along with the newlines
@@ -38,19 +40,19 @@ const ORIGINAL_SKILLS_INSTRUCTIONS = [
 ].join("\n");
 
 /**
- * Rewrite the base prompt: drop the `<docs>` section unless working from
- * `PRESERVE_DOCS_CWD`, omit `<location>` tags from skills, and point agents at
- * the `skill` tool before falling back to the `read` tool for relative paths.
+ * Rewrite the base prompt: drop the `<docs>` section unless the working
+ * directory has a `.pi` ancestor directory, omit `<location>` tags from skills,
+ * and point agents at the `skill` tool before falling back to the `read` tool
+ * for relative paths.
  *
  * @param snapshot Prompt snapshot with Pi's base prompt.
  * @returns The rewritten system prompt.
  */
 export default function (snapshot: PromptSnapshot): string {
   const cwd = snapshot.options?.cwd ?? process.cwd();
-  let prompt =
-    cwd === PRESERVE_DOCS_CWD
-      ? snapshot.basePrompt
-      : removeTag(snapshot.basePrompt, "docs");
+  let prompt = hasPiDirectory(cwd)
+    ? snapshot.basePrompt
+    : removeTag(snapshot.basePrompt, "docs");
   prompt = prompt.replace(
     /^[ \t]*<location>[^\n]*<\/location>[ \t]*\r?\n?/gm,
     "",
