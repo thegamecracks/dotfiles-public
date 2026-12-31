@@ -156,16 +156,6 @@
       "sourceUrl": "https://github.com/mattpocock/skills.git",
       "updatedAt": "2026-11-16T21:28:07.634Z"
     },
-    "processing-markdown": {
-      "commit": "4a668be31541375939a2a307969511b17f11ce89",
-      "installedAt": "2026-12-01T12:45:02.750Z",
-      "skillFolderHash": "67adeea6e590763a8b68b0816a3f82e236ad0555",
-      "skillPath": "skills/processing-markdown/SKILL.md",
-      "source": "harehare/mq",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/harehare/mq.git",
-      "updatedAt": "2026-12-31T06:21:50.342Z"
-    },
     "prototype": {
       "commit": "c31e1691f9d22911b0819d8bf8e4624fdf190a9f",
       "installedAt": "2026-11-16T21:28:07.634Z",
@@ -197,16 +187,6 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/lucifer1004/claude-skill-typst.git",
       "updatedAt": "2026-12-31T06:21:50.372Z"
-    },
-    "web-scraping": {
-      "commit": "cc308a2e6efa62850fc32e7c07d8171afaabf931",
-      "installedAt": "2026-12-01T12:45:02.751Z",
-      "skillFolderHash": "83a302744e196dafd52d856befe41b031fbe8001",
-      "skillPath": "skills/web-scraping/SKILL.md",
-      "source": "harehare/mq",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/harehare/mq.git",
-      "updatedAt": "2026-12-01T12:45:02.751Z"
     },
     "writing": {
       "commit": "fc98f3163f267aefb4da18051c04c16236cf402a",

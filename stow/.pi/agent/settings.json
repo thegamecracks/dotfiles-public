@@ -33,11 +33,7 @@
   "enabledModels": [
     "openrouter/~deepseek/deepseek-flash-latest"
   ],
-  "skills": [
-    "-skills/use-yaak/SKILL.md",
-    "-skills/processing-markdown/SKILL.md",
-    "-skills/web-scraping/SKILL.md"
-  ],
+  "skills": [],
   "extensionChangelogVersions": {
     "{\"source\":\"npm:pi-inspect@0.6.0\",\"scope\":\"user\"}": "0.6.0",
     "{\"source\":\"npm:pi-web-access@0.48.0\",\"scope\":\"user\"}": "0.47.0",
