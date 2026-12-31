@@ -7,6 +7,7 @@ elif [ -f /etc/bash_completion ]; then
 fi
 
 export EDITOR="$HOME/.local/bin/micro"
+export MANPAGER="bat -plman"
 export BUN_INSTALL="$HOME/.bun"
 
 # Share CHROME with mq-crawl
