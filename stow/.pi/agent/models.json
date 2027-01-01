@@ -68,7 +68,7 @@
         "~deepseek/deepseek-flash-latest": {
           "compat": {
             "openRouterRouting": {
-              "ignore": ["particle-ai"],
+              "ignore": [],
               "max_price": {
                 "prompt": 1,
                 "completion": 2.4
