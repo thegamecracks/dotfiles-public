@@ -16,9 +16,14 @@ import { Type } from "typebox";
 
 const SkillParams = Type.Object({
   name: Type.String({
-    description: 'Exact skill name, for example "grilling"',
+    description: "Exact skill name from the available skills list",
   }),
 });
+
+const SKILL_PROMPT_GUIDELINES = [
+  "Use skill to load a skill's instructions and base directory when the user names a skill or a task matches a skill description.",
+  "Use skill before running a CLI or using another tool that shares a skill's name or is described by a skill, for example load mq-crawl with skill before running mq-crawl.",
+];
 
 interface SkillToolDetails {
   name: string;
@@ -159,9 +164,10 @@ export default function (pi: ExtensionAPI) {
   pi.registerTool({
     name: "skill",
     label: "Skill",
-    description: "Load a skill's full instructions by exact skill name.",
-    promptSnippet: "Load a skill's instructions by name",
-    promptGuidelines: [],
+    description:
+      "Load a skill's full instructions and base directory by exact skill name. Use when the user names a skill, a task matches its description, or before using a tool that a skill documents.",
+    promptSnippet: "Load a skill's instructions and base directory by name",
+    promptGuidelines: SKILL_PROMPT_GUIDELINES,
     parameters: SkillParams,
     exposure: "direct",
     annotations: { readOnlyHint: true },

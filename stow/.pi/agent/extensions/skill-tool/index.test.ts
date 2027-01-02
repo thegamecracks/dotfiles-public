@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
-import type { Skill } from "@earendil-works/pi-coding-agent";
-import {
+import type { ExtensionAPI, Skill } from "@earendil-works/pi-coding-agent";
+import registerSkillTool, {
   findSkill,
   formatSkill,
   formatUnknownSkillError,
@@ -147,5 +147,42 @@ describe("loadSkill", () => {
       );
       assert.equal(result.skill?.name, "grilling");
     }
+  });
+});
+
+describe("skill tool registration", () => {
+  test("advertises the skill and CLI usage branches", () => {
+    let registered: unknown;
+    const pi = {
+      on() {},
+      registerTool(definition: unknown) {
+        registered = definition;
+      },
+    } as unknown as ExtensionAPI;
+
+    registerSkillTool(pi);
+
+    const tool = registered as {
+      description: string;
+      promptGuidelines?: string[];
+      parameters: {
+        properties?: {
+          name?: { description?: string };
+        };
+      };
+    };
+    assert.match(
+      tool.description,
+      /Load a skill's full instructions and base directory/,
+    );
+    assert.ok(tool.promptGuidelines);
+    assert.equal(tool.promptGuidelines.length, 2);
+    assert.match(tool.promptGuidelines[0], /user names a skill/);
+    assert.match(tool.promptGuidelines[1], /before running a CLI/);
+    assert.match(tool.promptGuidelines[1], /mq-crawl/);
+    assert.equal(
+      tool.parameters.properties?.name?.description,
+      "Exact skill name from the available skills list",
+    );
   });
 });
