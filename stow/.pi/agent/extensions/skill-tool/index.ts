@@ -47,11 +47,14 @@ export function findSkill(
   return visibleSkills(skills).find((skill) => skill.name === name);
 }
 
-/** Strip YAML frontmatter and prepend the skill name and base directory. */
+/** Strip YAML frontmatter and wrap the skill body in Pi's skill block. */
 export function formatSkill(skill: Skill, rawContent: string): string {
   const body = stripFrontmatter(rawContent).trim();
-  const header = `${skill.name}\n\nReferences are relative to ${skill.baseDir}.`;
-  return body ? `${header}\n\n${body}` : header;
+  const header = [
+    `<skill name="${skill.name}" location="${skill.filePath}">`,
+    `References are relative to ${skill.baseDir}.`,
+  ].join("\n");
+  return body ? `${header}\n\n${body}\n</skill>` : `${header}\n</skill>`;
 }
 
 function editDistance(a: string, b: string): number {

@@ -59,7 +59,7 @@ describe("formatSkill", () => {
     const raw = `---\nname: grilling\ndescription: Grill the plan\n---\n\n# Grilling\n\nAsk hard questions.\n`;
     assert.equal(
       formatSkill(makeSkill({ name: "grilling" }), raw),
-      "grilling\n\nReferences are relative to /skills/grilling.\n\n# Grilling\n\nAsk hard questions.",
+      '<skill name="grilling" location="/skills/grilling/SKILL.md">\nReferences are relative to /skills/grilling.\n\n# Grilling\n\nAsk hard questions.\n</skill>',
     );
   });
 
@@ -67,7 +67,7 @@ describe("formatSkill", () => {
     const skill = makeSkill({ name: "grilling" });
     assert.equal(
       formatSkill(skill, "# Grilling\n"),
-      "grilling\n\nReferences are relative to /skills/grilling.\n\n# Grilling",
+      '<skill name="grilling" location="/skills/grilling/SKILL.md">\nReferences are relative to /skills/grilling.\n\n# Grilling\n</skill>',
     );
   });
 
@@ -75,7 +75,7 @@ describe("formatSkill", () => {
     const skill = makeSkill({ name: "grilling" });
     assert.equal(
       formatSkill(skill, "---\nname: grilling\n---\n"),
-      "grilling\n\nReferences are relative to /skills/grilling.",
+      '<skill name="grilling" location="/skills/grilling/SKILL.md">\nReferences are relative to /skills/grilling.\n</skill>',
     );
   });
 });
@@ -119,7 +119,7 @@ describe("loadSkill", () => {
     if (result.ok) {
       assert.equal(
         result.text,
-        "grilling\n\nReferences are relative to /skills/grilling.\n\nBody",
+        '<skill name="grilling" location="/skills/grilling/SKILL.md">\nReferences are relative to /skills/grilling.\n\nBody\n</skill>',
       );
     }
   });
