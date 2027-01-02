@@ -45,7 +45,7 @@ export function findSkill(
 /** Strip YAML frontmatter and prepend the skill name and base directory. */
 export function formatSkill(skill: Skill, rawContent: string): string {
   const body = stripFrontmatter(rawContent).trim();
-  const header = `Skill: ${skill.name}\nBase directory: ${skill.baseDir}`;
+  const header = `${skill.name}\n\nReferences are relative to ${skill.baseDir}.`;
   return body ? `${header}\n\n${body}` : header;
 }
 

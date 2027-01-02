@@ -59,7 +59,7 @@ describe("formatSkill", () => {
     const raw = `---\nname: grilling\ndescription: Grill the plan\n---\n\n# Grilling\n\nAsk hard questions.\n`;
     assert.equal(
       formatSkill(makeSkill({ name: "grilling" }), raw),
-      "Skill: grilling\nBase directory: /skills/grilling\n\n# Grilling\n\nAsk hard questions.",
+      "grilling\n\nReferences are relative to /skills/grilling.\n\n# Grilling\n\nAsk hard questions.",
     );
   });
 
@@ -67,7 +67,15 @@ describe("formatSkill", () => {
     const skill = makeSkill({ name: "grilling" });
     assert.equal(
       formatSkill(skill, "# Grilling\n"),
-      "Skill: grilling\nBase directory: /skills/grilling\n\n# Grilling",
+      "grilling\n\nReferences are relative to /skills/grilling.\n\n# Grilling",
+    );
+  });
+
+  test("omits the body separator when the body is empty", () => {
+    const skill = makeSkill({ name: "grilling" });
+    assert.equal(
+      formatSkill(skill, "---\nname: grilling\n---\n"),
+      "grilling\n\nReferences are relative to /skills/grilling.",
     );
   });
 });
@@ -111,7 +119,7 @@ describe("loadSkill", () => {
     if (result.ok) {
       assert.equal(
         result.text,
-        "Skill: grilling\nBase directory: /skills/grilling\n\nBody",
+        "grilling\n\nReferences are relative to /skills/grilling.\n\nBody",
       );
     }
   });
