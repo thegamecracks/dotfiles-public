@@ -29,7 +29,7 @@ function removeTag(prompt: string, tag: string): string {
 
 const SKILLS_INSTRUCTIONS = [
   "The following skills provide specialized instructions for specific tasks.",
-  "Use the skill tool to load a skill's file when the task matches its description. It returns the skill's base directory.",
+  "Use the skill tool to load a skill's instructions and base directory when the user names a skill, a task matches its description, or before using a CLI or tool that a skill documents.",
   "Resolve relative paths against the skill's directory (parent of SKILL.md). Use the read tool with absolute paths in tool calls.",
 ].join("\n");
 
